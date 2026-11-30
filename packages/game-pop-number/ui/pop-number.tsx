@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { GameStore, SoundToggle, useSound, type GameProps } from "@repo/game-kit";
+import { useEffect, useRef, useState } from "react";
+import { SoundToggle, useSound, type GameProps } from "@repo/game-kit";
 import type { PopNumberLabels } from "../labels";
 import {
   COLORS,
   MODES,
+  PER_SCREEN,
   PopNumberGame,
-  isMode,
   type BalloonColor,
   type Mode,
 } from "../model/pop-number-game";
@@ -27,12 +27,14 @@ const CONFETTI = 10;
 /** A slight, fixed bob offset per spot, so the balloons don't move in step. */
 const BOB_DELAY = [0, -0.7, -1.3, -0.4, -1.8, -1, -0.2, -1.5, -0.9, -2.1];
 const LIFT = [0, -4, 3, -2, 5, -5, 2, -3, 4, -1];
-/** After a screen of letters is cleared, the confetti settles first. */
-const NEXT_SCREEN_MS = 700;
+/** A popped balloon's spot gets the next letter after this long. */
+const REFILL_MS = 1500;
 
 interface View {
   next: number;
-  screen: number;
+  round: number;
+  /** Bumps on every refill, so the view re-reads the balloons. */
+  shown: number;
   mode: Mode;
   /** Re-keys the shaking balloon so a second wrong tap shakes it again. */
   shake: { index: number; times: number } | null;
@@ -41,21 +43,19 @@ interface View {
 export function PopNumber({ labels, storage }: GameProps<PopNumberLabels>) {
   const sound = useSound(storage);
   const { synth } = sound;
-  const store = useMemo(() => new GameStore(storage, "pop-number"), [storage]);
-  const [game] = useState(
-    () => new PopNumberGame(Math.random, store.readJson("mode", isMode) ?? "numbers"),
-  );
+  // Always opens on numbers (123); the alphabet is one tap away.
+  const [game] = useState(() => new PopNumberGame());
   const [view, setView] = useState<View>(() => snapshot(game));
-  const screenTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const refillTimers = useRef(new Set<ReturnType<typeof setTimeout>>());
 
-  const clearScreenTimer = () => {
-    if (screenTimer.current) {
-      clearTimeout(screenTimer.current);
-      screenTimer.current = null;
+  const clearRefills = () => {
+    for (const timer of refillTimers.current) {
+      clearTimeout(timer);
     }
+    refillTimers.current.clear();
   };
 
-  useEffect(() => clearScreenTimer, []);
+  useEffect(() => clearRefills, []);
 
   const tap = (index: number) => {
     const result = game.tap(index);
@@ -76,17 +76,23 @@ export function PopNumber({ labels, storage }: GameProps<PopNumberLabels>) {
     navigator.vibrate?.(20);
     if (game.done) {
       popNumberSounds.won(synth);
-    } else if (game.screenCleared) {
-      screenTimer.current = setTimeout(() => {
-        game.nextScreen();
-        setView(snapshot(game));
-      }, NEXT_SCREEN_MS);
+    } else if (game.hasMore) {
+      // The next letter not yet shown floats into the popped balloon's spot.
+      const spot = game.spotOf(index);
+      const round = game.round;
+      const timer = setTimeout(() => {
+        refillTimers.current.delete(timer);
+        if (game.round === round && game.refill(spot)) {
+          setView(snapshot(game));
+        }
+      }, REFILL_MS);
+      refillTimers.current.add(timer);
     }
     setView(snapshot(game));
   };
 
   const restart = () => {
-    clearScreenTimer();
+    clearRefills();
     game.restart();
     setView(snapshot(game));
   };
@@ -95,8 +101,7 @@ export function PopNumber({ labels, storage }: GameProps<PopNumberLabels>) {
     if (mode === game.mode) {
       return;
     }
-    clearScreenTimer();
-    store.writeJson("mode", mode);
+    clearRefills();
     game.setMode(mode);
     setView(snapshot(game));
   };
@@ -133,25 +138,26 @@ export function PopNumber({ labels, storage }: GameProps<PopNumberLabels>) {
         ))}
       </div>
 
-      <div key={view.screen} className={styles.balloons} role="group" aria-label={labels.title}>
-        {game.balloons.map(({ index, label, color }, place) => {
+      <div key={view.round} className={styles.balloons} role="group" aria-label={labels.title}>
+        {game.balloons.map(({ index, label, color }, spot) => {
           const popped = game.isPopped(index);
           const shakeKey = view.shake?.index === index ? `shake-${view.shake.times}` : "still";
           return (
             <div
-              key={index}
+              key={spot}
               className={styles.slot}
               style={{
-                "--bob-delay": `${BOB_DELAY[place] ?? 0}s`,
-                "--lift": `${LIFT[place] ?? 0}cqmin`,
-                "--enter-delay": `${place * 60}ms`,
+                "--bob-delay": `${BOB_DELAY[spot] ?? 0}s`,
+                "--lift": `${LIFT[spot] ?? 0}cqmin`,
+                // The first balloons rise in one after another; refills at once.
+                "--enter-delay": `${index < PER_SCREEN ? spot * 60 : 0}ms`,
               }}
             >
               {popped ? (
-                <Confetti color={color} />
+                <Confetti key={index} color={color} />
               ) : (
                 <button
-                  key={shakeKey}
+                  key={`${index}-${shakeKey}`}
                   type="button"
                   className={styles.balloon}
                   data-shake={shakeKey === "still" ? undefined : ""}
@@ -223,7 +229,13 @@ export function PopNumber({ labels, storage }: GameProps<PopNumberLabels>) {
 }
 
 function snapshot(game: PopNumberGame): View {
-  return { next: game.next, screen: game.screen, mode: game.mode, shake: null };
+  return {
+    next: game.next,
+    round: game.round,
+    shown: game.shown,
+    mode: game.mode,
+    shake: null,
+  };
 }
 
 function BalloonShape({ color, label }: { color: BalloonColor; label?: string }) {

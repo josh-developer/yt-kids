@@ -19,7 +19,7 @@ async function loadPopNumber() {
   }
 }
 
-const { PopNumberGame, COLORS, PER_SCREEN, SEQUENCES, isMode } = await loadPopNumber();
+const { PopNumberGame, COLORS, PER_SCREEN, SEQUENCES } = await loadPopNumber();
 
 /** Deterministic random, so tests cannot flake. */
 function seeded(seed = 7) {
@@ -82,27 +82,46 @@ test("popping 1 to 10 in order finishes the round, then nothing pops", () => {
     assert.equal(game.tap(index), "popped");
   }
   assert.equal(game.done, true);
-  assert.equal(game.screenCleared, false);
   assert.equal(game.nextLabel, null);
   assert.equal(game.tap(5), "ignored");
 });
 
-test("letters come ten at a time, A–J, K–T, then U–Z", () => {
+test("a found letter's spot gets the next unseen letter; A–J start", () => {
   const game = new PopNumberGame(seeded(), "letters");
-  const screens = [];
-  while (!game.done) {
+  assert.equal(labels(game).sort().join(""), "ABCDEFGHIJ");
+
+  const spotA = game.spotOf(0);
+  assert.equal(game.refill(spotA), false, "an unpopped balloon stays");
+  assert.equal(game.tap(0), "popped");
+  assert.equal(game.refill(spotA), true);
+  assert.equal(game.balloons[spotA].label, "K");
+  assert.equal(game.refill(spotA), false, "K is not popped yet");
+
+  const left = game.balloons[spotA - 1]?.color;
+  const right = game.balloons[spotA + 1]?.color;
+  assert.notEqual(game.balloons[spotA].color, left);
+  assert.notEqual(game.balloons[spotA].color, right);
+});
+
+test("rolling refills carry the child from A all the way to Z", () => {
+  const game = new PopNumberGame(seeded(5), "letters");
+  for (let index = 0; index < 26; index += 1) {
     assert.ok(game.balloons.length <= PER_SCREEN);
-    screens.push(labels(game).sort().join(""));
-    for (const balloon of [...game.balloons].sort((a, b) => a.index - b.index)) {
-      assert.equal(game.tap(balloon.index), "popped");
-    }
-    if (!game.done) {
-      assert.equal(game.screenCleared, true);
-      assert.equal(game.tap(game.next), "ignored");
-      game.nextScreen();
-    }
+    assert.notEqual(game.spotOf(index), -1, `${SEQUENCES.letters[index]} is on screen`);
+    const spot = game.spotOf(index);
+    assert.equal(game.tap(index), "popped");
+    game.refill(spot);
   }
-  assert.deepEqual(screens, ["ABCDEFGHIJ", "KLMNOPQRST", "UVWXYZ"]);
+  assert.equal(game.done, true);
+  assert.equal(game.hasMore, false);
+});
+
+test("numbers never refill: all ten are there from the start", () => {
+  const game = new PopNumberGame(seeded());
+  const spot = game.spotOf(0);
+  game.tap(0);
+  assert.equal(game.hasMore, false);
+  assert.equal(game.refill(spot), false);
 });
 
 test("restart and a mode change start over in new places", () => {
@@ -122,11 +141,4 @@ test("restart and a mode change start over in new places", () => {
   assert.equal(game.mode, "letters");
   assert.equal(game.nextLabel, "A");
   assert.equal(game.balloons.length, PER_SCREEN);
-});
-
-test("only known modes are restored", () => {
-  assert.equal(isMode("numbers"), true);
-  assert.equal(isMode("letters"), true);
-  assert.equal(isMode("colors"), false);
-  assert.equal(isMode(undefined), false);
 });
