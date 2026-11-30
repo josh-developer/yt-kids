@@ -10,7 +10,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import * as Localization from "expo-localization";
 import {
   DEFAULT_LOCALE,
   isAppLocale,
@@ -80,16 +79,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (isAppLocale(stored)) {
-        setLocale(stored);
-      } else {
-        // No choice made yet: follow the device, as a fresh browser would follow
-        // `Accept-Language`. `getLocales()` is ordered by preference.
-        const preferred = Localization.getLocales()
-          .map((entry) => entry.languageCode)
-          .find((code) => isAppLocale(code ?? null));
-        setLocale(isAppLocale(preferred ?? null) ? (preferred as AppLocale) : DEFAULT_LOCALE);
-      }
+      // The person's own choice, kept until they switch again; otherwise
+      // Uzbek, whatever language the device is set to (see `DEFAULT_LOCALE`).
+      setLocale(isAppLocale(stored) ? stored : DEFAULT_LOCALE);
 
       setIsReady(true);
     })();

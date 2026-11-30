@@ -1,0 +1,61 @@
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.stepNumber {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--button-soft);
+  color: var(--button-ink);
+  font-weight: 900;
+}
+
+/* The button the step talks about, drawn the way the browser draws it. */
+.buttonChip {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 2px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-tint);
+  color: var(--brand-blue);
+  vertical-align: middle;
+}
+
+/* Why there is no store app yet: there, but quieter than the steps. */
+.storeNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-tint);
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.storeNote svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--button-ink);
+}
