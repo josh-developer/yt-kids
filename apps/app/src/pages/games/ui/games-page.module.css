@@ -1,0 +1,19 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.intro {
+  padding: 12px 4px 20px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.intro p {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+}

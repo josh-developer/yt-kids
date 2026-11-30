@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Gamepad2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { AppLocale } from "@repo/internationalization/routing";
 import type { AppView } from "@/shared/lib/routing/app-routes";
@@ -18,6 +18,7 @@ export function TopBar({
   view,
   onHome,
   onHomeQueryChange,
+  onGames,
   onLocaleSwitch,
   onSearchSubmit,
   onSettings,
@@ -30,6 +31,7 @@ export function TopBar({
   view: AppView;
   onHome: () => void;
   onHomeQueryChange: (value: string) => void;
+  onGames: () => void;
   onLocaleSwitch: () => void;
   onSearchSubmit: () => void;
   onSettings: () => void;
@@ -50,6 +52,13 @@ export function TopBar({
       </div>
 
       <div className={styles.topActions}>
+        <IconButton
+          label={t("games")}
+          isActive={view === "games" || view === "game"}
+          onClick={onGames}
+        >
+          <Gamepad2 size={20} />
+        </IconButton>
         <ThemeToggleButton theme={theme} onToggle={onThemeToggle} />
         <IconButton
           label={t("parentSettings")}
