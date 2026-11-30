@@ -1,0 +1,8 @@
+{
+  "extends": "@repo/typescript-config/library.json",
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  },
+  "include": ["**/*.ts", "**/*.tsx", "../game-kit/*.d.ts"],
+  "exclude": ["node_modules"]
+}

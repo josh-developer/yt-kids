@@ -11,6 +11,8 @@ export const GAMES = {
   "catch-the-moon": { messageKey: "catchTheMoon" },
   "memory-match": { messageKey: "memoryMatch" },
   "balloon-pop": { messageKey: "balloonPop" },
+  "how-many": { messageKey: "howMany" },
+  "pop-number": { messageKey: "popNumber" },
 } as const;
 
 export type GameId = keyof typeof GAMES;
