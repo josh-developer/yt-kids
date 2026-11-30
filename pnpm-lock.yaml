@@ -31,6 +31,9 @@ importers:
       '@repo/game-catch-the-moon':
         specifier: workspace:*
         version: link:../../packages/game-catch-the-moon
+      '@repo/game-how-many':
+        specifier: workspace:*
+        version: link:../../packages/game-how-many
       '@repo/game-kit':
         specifier: workspace:*
         version: link:../../packages/game-kit
@@ -40,6 +43,9 @@ importers:
       '@repo/game-number-merge':
         specifier: workspace:*
         version: link:../../packages/game-number-merge
+      '@repo/game-pop-number':
+        specifier: workspace:*
+        version: link:../../packages/game-pop-number
       '@repo/internationalization':
         specifier: workspace:*
         version: link:../../packages/internationalization
@@ -321,6 +327,25 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/game-how-many:
+    dependencies:
+      '@repo/game-kit':
+        specifier: workspace:*
+        version: link:../game-kit
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/game-kit:
     devDependencies:
       '@repo/typescript-config':
@@ -356,6 +381,25 @@ importers:
         version: 5.9.3
 
   packages/game-number-merge:
+    dependencies:
+      '@repo/game-kit':
+        specifier: workspace:*
+        version: link:../game-kit
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/game-pop-number:
     dependencies:
       '@repo/game-kit':
         specifier: workspace:*

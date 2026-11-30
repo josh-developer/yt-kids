@@ -1,0 +1,371 @@
+/*
+ * A sunny meadow. `container-type: size` makes `cqmin` the stage's shorter
+ * side, so the animals and buttons scale with the screen.
+ */
+.meadow {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overflow: clip;
+  container-type: size;
+  padding: max(72px, calc(env(safe-area-inset-top) + 64px)) 16px
+    max(20px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #6cc4ff 0%, #a9e0ff 52%, #c9f0ff 62%);
+  color: #27324a;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-brand), "Avenir Next Rounded", "Nunito", sans-serif;
+}
+
+.sun {
+  position: absolute;
+  /* Low enough to keep clear of the back button in the corner. */
+  top: max(76px, 13cqmin);
+  left: 4cqmin;
+  width: 22cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6a8 0%, #ffd84d 60%, rgba(255, 216, 77, 0) 72%);
+  pointer-events: none;
+}
+
+.grass {
+  position: absolute;
+  right: -10%;
+  bottom: 0;
+  left: -10%;
+  height: 48%;
+  border-radius: 50% 50% 0 0 / 14cqmin 14cqmin 0 0;
+  background: linear-gradient(180deg, #8ee26a 0%, #5cc548 100%);
+  pointer-events: none;
+}
+
+/* The star counter, top centre, between the back and sound buttons. */
+.stars {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+}
+
+.starCount {
+  animation: pop-in 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.question {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.questionText {
+  margin: 0;
+  font-size: clamp(28px, 8cqmin, 52px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #1d4f91;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.meadow[data-solved] .questionText {
+  color: #e2621b;
+  animation: pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hint {
+  margin: 0;
+  font-size: clamp(14px, 3.4cqmin, 19px);
+  font-weight: 800;
+  color: #3f6a9e;
+}
+
+/* The animals: centred in the grass, wrapping onto a second row if needed. */
+.animals {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-self: center;
+  justify-content: center;
+  gap: 3cqmin 4cqmin;
+  max-width: min(100%, 110cqmin);
+  padding-top: 8cqmin;
+}
+
+.animal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(var(--lift)) rotate(var(--tilt));
+  animation: hop-in 480ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--enter-delay) both;
+}
+
+.emoji {
+  display: block;
+  font-size: 15cqmin;
+  filter: drop-shadow(0 1.2cqmin 0.8cqmin rgba(20, 70, 20, 0.25));
+  transition: transform 160ms ease;
+}
+
+.animals[data-size="big"] .emoji {
+  font-size: 20cqmin;
+}
+
+.animals[data-size="small"] {
+  gap: 2cqmin 3cqmin;
+  max-width: min(100%, 90cqmin);
+}
+
+.animals[data-size="small"] .emoji {
+  font-size: 11cqmin;
+}
+
+.animal:active .emoji {
+  transform: scale(0.9);
+}
+
+.animal[data-counted] .emoji {
+  animation: wiggle 420ms ease;
+}
+
+.animal:focus-visible {
+  outline: 4px solid #1d4f91;
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+/* The number an animal got when it was counted. */
+.badge {
+  position: absolute;
+  top: -2cqmin;
+  right: -2cqmin;
+  display: grid;
+  place-items: center;
+  min-width: 8cqmin;
+  height: 8cqmin;
+  padding: 0 1.5cqmin;
+  border: 0.7cqmin solid #fff;
+  border-radius: 999px;
+  background: #ff7a3d;
+  color: #fff;
+  font-size: 5cqmin;
+  font-weight: 900;
+  box-shadow: 0 0.6cqmin 1.2cqmin rgba(150, 60, 10, 0.3);
+  animation: pop-in 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* After the right answer, every animal bounces as it is counted again. */
+.meadow[data-solved] .badge {
+  animation-delay: var(--recount-delay);
+}
+
+.meadow[data-solved] .emoji {
+  animation: bounce 520ms ease var(--recount-delay) both;
+}
+
+/*
+ * The number pad, 1 to 9 in fixed places: one row on a wide screen, a 3×3
+ * keypad on a tall phone.
+ */
+.choices {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: clamp(6px, 1.6cqmin, 14px);
+  width: min(100%, 960px);
+}
+
+@container (orientation: portrait) {
+  /* On a tall phone the title spans the width: the sun moves aside. */
+  .sun {
+    top: 24%;
+    right: -6cqmin;
+    left: auto;
+  }
+
+  .choices {
+    grid-template-columns: repeat(3, 1fr);
+    width: min(100%, 420px);
+  }
+}
+
+.choice {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.8cqmin;
+  min-height: clamp(64px, 15cqmin, 110px);
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: #1d4f91;
+  font: inherit;
+  box-shadow:
+    0 6px 0 #c8d9ee,
+    0 10px 20px rgba(20, 60, 110, 0.18);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    opacity 200ms ease;
+}
+
+.choice:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #c8d9ee,
+    0 5px 12px rgba(20, 60, 110, 0.18);
+}
+
+.choice:focus-visible {
+  outline: 4px solid #1d4f91;
+  outline-offset: 3px;
+}
+
+.number {
+  font-size: clamp(30px, 8cqmin, 56px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Dice-like dots, up to three a row, for children who cannot read numerals. */
+.dots {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  gap: 3px;
+}
+
+.dot {
+  width: clamp(5px, 1.2cqmin, 8px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffb02e;
+}
+
+.choice[data-state="wrong"] {
+  opacity: 0.35;
+  cursor: default;
+  animation: shake 400ms ease;
+}
+
+.choice[data-state="right"] {
+  background: #4fcf5c;
+  color: #fff;
+  box-shadow:
+    0 7px 0 #2c9c3c,
+    0 12px 24px rgba(44, 156, 60, 0.35);
+  animation: pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.choice[data-state="right"] .dot {
+  background: #fff;
+}
+
+.choice:disabled:not([data-state]) {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Stars flying out from the middle on a right answer. */
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 7cqmin;
+  transform: translate(-50%, -50%);
+  animation: fly 900ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-40cqmin) scale(1.2);
+  }
+}
+
+@keyframes hop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12cqmin) rotate(var(--tilt)) scale(0.5);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.4);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+@keyframes bounce {
+  40% {
+    transform: translateY(-5cqmin) scale(1.12);
+  }
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animal,
+  .emoji,
+  .badge,
+  .sparkle,
+  .choice {
+    animation: none !important;
+  }
+}

@@ -373,6 +373,30 @@
       "howToPlay": "Tap two cards. Same animals stay open!",
       "soundOn": "Turn sound on",
       "soundOff": "Turn sound off"
+    },
+    "howMany": {
+      "title": "How Many?",
+      "description": "Count the animals, then tap the right number.",
+      "question": "How many?",
+      "hint": "Tap the animals to count them",
+      "great": "Great job!",
+      "stars": "Stars",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
+    },
+    "popNumber": {
+      "title": "Pop the Number",
+      "description": "Balloons carry the numbers 1–10 or the letters A–Z. Pop them in order.",
+      "next": "Pop",
+      "modeTitle": "Numbers or letters",
+      "numbers": "123",
+      "letters": "ABC",
+      "wonTitle": "Congratulations!",
+      "wonNumbers": "You popped every balloon from 1 to 10 in order.",
+      "wonLetters": "You popped every letter from A to Z in order.",
+      "playAgain": "Play again",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
     }
   }
 }

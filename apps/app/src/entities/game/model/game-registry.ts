@@ -100,6 +100,24 @@ const REGISTRY = {
     labels: (messages) => messages[GAMES["balloon-pop"].messageKey],
     load: () => import("@repo/game-balloon-pop"),
   }),
+  "how-many": defineGame({
+    id: "how-many",
+    emoji: "🐥",
+    accent: "#3ec98b",
+    minAge: 2,
+    layout: "immersive",
+    labels: (messages) => messages[GAMES["how-many"].messageKey],
+    load: () => import("@repo/game-how-many"),
+  }),
+  "pop-number": defineGame({
+    id: "pop-number",
+    emoji: "🔢",
+    accent: "#ff73b9",
+    minAge: 2,
+    layout: "immersive",
+    labels: (messages) => messages[GAMES["pop-number"].messageKey],
+    load: () => import("@repo/game-pop-number"),
+  }),
 } satisfies Record<GameId, GameEntry>;
 
 export const GAME_LIST: readonly GameEntry[] = Object.values(REGISTRY);
