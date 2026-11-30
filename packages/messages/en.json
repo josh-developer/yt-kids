@@ -9,7 +9,9 @@
     "search": "{query} - Search | KidTube",
     "page": "{page} | KidTube",
     "privacy": "Privacy Policy",
-    "privacyDescription": "How KidTube handles data, and where its videos come from."
+    "privacyDescription": "How KidTube handles data, and where its videos come from.",
+    "games": "Games",
+    "gamesDescription": "Simple, friendly games for kids on KidTube."
   },
   "LocaleSwitcher": {
     "label": "Switch language",
@@ -23,7 +25,8 @@
     "clearSearch": "Clear search",
     "useDarkMode": "Use dark mode",
     "useLightMode": "Use light mode",
-    "parentSettings": "Parent settings"
+    "parentSettings": "Parent settings",
+    "games": "Games"
   },
   "Format": {
     "decimalSeparator": ".",
@@ -170,5 +173,60 @@
     "contactTitle": "Questions",
     "contactBody": "If you have questions about this policy, contact the developer.",
     "backToApp": "Back to KidTube"
+  },
+  "Games": {
+    "title": "Games",
+    "subtitle": "Pick a game and have fun!",
+    "back": "Back to games",
+    "loading": "Loading game…",
+    "loadFailed": "This game could not load. Check the connection and try again.",
+    "retry": "Try again",
+    "holdToExit": "Hold to go back",
+    "numberMerge": {
+      "title": "Number Merge",
+      "description": "Slide the tiles and join matching numbers.",
+      "score": "Score",
+      "best": "Best",
+      "newGame": "New game",
+      "gameOver": "No more moves!",
+      "tryAgain": "Try again",
+      "youWin": "You made 2048!",
+      "keepPlaying": "Keep playing",
+      "howToPlay": "Swipe or use the arrow keys. Two tiles with the same number join into one!"
+    },
+    "catchTheMoon": {
+      "title": "Catch the Moon",
+      "description": "For little ones (1–2 years): tap the moon, sun, stars and planets before they hide!",
+      "moon": "The moon — tap it!",
+      "sun": "The sun — tap it!",
+      "star": "A star — tap it!",
+      "cloud": "A cloud — tap it!",
+      "earth": "The Earth — tap it!",
+      "ringedPlanet": "A planet with a ring — tap it!",
+      "redPlanet": "A red planet — tap it!",
+      "icePlanet": "An icy planet — tap it!",
+      "comet": "A comet — tap it!",
+      "collection": "Friends you caught",
+      "playAgain": "Play again",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
+    },
+    "memoryMatch": {
+      "title": "Memory Match",
+      "description": "Flip the cards and find the matching animal pairs.",
+      "moves": "Moves",
+      "best": "Best",
+      "newGame": "New game",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "size": "Size",
+      "youWin": "You found them all!",
+      "playAgain": "Play again",
+      "hiddenCard": "Hidden card",
+      "howToPlay": "Tap two cards. Same animals stay open!",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
+    }
   }
 }

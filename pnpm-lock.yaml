@@ -25,9 +25,24 @@ importers:
       '@repo/catalog':
         specifier: workspace:*
         version: link:../../packages/catalog
+      '@repo/game-catch-the-moon':
+        specifier: workspace:*
+        version: link:../../packages/game-catch-the-moon
+      '@repo/game-kit':
+        specifier: workspace:*
+        version: link:../../packages/game-kit
+      '@repo/game-memory-match':
+        specifier: workspace:*
+        version: link:../../packages/game-memory-match
+      '@repo/game-number-merge':
+        specifier: workspace:*
+        version: link:../../packages/game-number-merge
       '@repo/internationalization':
         specifier: workspace:*
         version: link:../../packages/internationalization
+      '@repo/messages':
+        specifier: workspace:*
+        version: link:../../packages/messages
       '@repo/next-config':
         specifier: workspace:*
         version: link:../../packages/next-config
@@ -261,6 +276,78 @@ importers:
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/game-catch-the-moon:
+    dependencies:
+      '@repo/game-kit':
+        specifier: workspace:*
+        version: link:../game-kit
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/game-kit:
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/game-memory-match:
+    dependencies:
+      '@repo/game-kit':
+        specifier: workspace:*
+        version: link:../game-kit
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/game-number-merge:
+    dependencies:
+      '@repo/game-kit':
+        specifier: workspace:*
+        version: link:../game-kit
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
       typescript:
         specifier: ^5.9.3
         version: 5.9.3

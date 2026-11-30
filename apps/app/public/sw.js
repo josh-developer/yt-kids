@@ -1,10 +1,14 @@
-const CACHE_NAME = "kidtube-pwa-v7";
+const CACHE_NAME = "kidtube-pwa-v8";
 const LOCALES = ["en", "uz"];
 const DEFAULT_LOCALE = "en";
 // Every page lives under a locale prefix, so `/` is a redirect and cannot be
 // precached (Cache.addAll rejects redirected responses).
 const APP_SHELL = [
-  ...LOCALES.flatMap((locale) => [`/${locale}`, `/${locale}/settings`]),
+  ...LOCALES.flatMap((locale) => [
+    `/${locale}`,
+    `/${locale}/settings`,
+    `/${locale}/games`,
+  ]),
   "/favicon.svg",
   "/brand-mascot-header.png",
   "/manifest.webmanifest",

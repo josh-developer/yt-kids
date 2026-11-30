@@ -1,0 +1,244 @@
+.game {
+  /* Wide enough for the columns, short enough that every row fits. */
+  --card-gap: clamp(8px, 1.8vmin, 14px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(
+    100%,
+    calc(var(--columns) * 150px),
+    calc((100dvh - 250px) / var(--rows) * var(--columns) * 0.75)
+  );
+  min-width: min(100%, 340px);
+  margin-inline: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.header,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.scores {
+  display: flex;
+  gap: 10px;
+}
+
+.scoreBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 74px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: var(--surface-tint, #e8f7ff);
+  box-shadow: 0 3px 0 rgba(50, 55, 66, 0.08);
+}
+
+.scoreLabel {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-soft, #5c6170);
+}
+
+.scoreValue {
+  font-size: 22px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #0f0f0f);
+}
+
+.sizes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-tint, #e8f7ff);
+}
+
+.sizeOption {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--text-soft, #5c6170);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.sizeOption[aria-checked="true"] {
+  background: var(--surface, #fff);
+  color: var(--button-ink, #08708f);
+  box-shadow: 0 2px 0 rgba(50, 55, 66, 0.12);
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--card-gap);
+  width: 100%;
+}
+
+.card {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 800px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.card[data-face-up] .inner {
+  transform: rotateY(180deg);
+}
+
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12), 0 4px 10px rgba(49, 71, 93, 0.14);
+}
+
+.back {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 45%),
+    linear-gradient(135deg, #8a63e8, #47aeea);
+  font-size: clamp(20px, 5vmin, 34px);
+}
+
+.card:not([data-face-up]):hover .back {
+  filter: brightness(1.08);
+}
+
+.front {
+  transform: rotateY(180deg);
+  background: #fffaf0;
+  font-size: clamp(34px, 9vmin, 64px);
+}
+
+:global([data-theme="dark"]) .front {
+  background: #fdf3dc;
+}
+
+.card[data-matched] .front {
+  background: #e3f9e5;
+  animation: matched 500ms ease 300ms;
+}
+
+@keyframes matched {
+  50% {
+    transform: rotateY(180deg) scale(1.1);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: -8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(3px);
+  text-align: center;
+  animation: fadeIn 300ms ease;
+}
+
+:global([data-theme="dark"]) .overlay {
+  background: rgba(20, 26, 36, 0.82);
+}
+
+.overlayEmoji {
+  margin: 0;
+  font-size: 64px;
+  animation: bounce 900ms ease infinite alternate;
+}
+
+.overlayTitle {
+  margin: 0;
+  font-size: clamp(26px, 6vmin, 38px);
+  font-weight: 900;
+  color: var(--text, #0f0f0f);
+}
+
+.overlayScore {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-soft, #5c6170);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  to {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+.primaryButton,
+.secondaryButton {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.primaryButton {
+  margin-top: 6px;
+  background: var(--brand-coral, #ff7d69);
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(154, 78, 71, 0.35);
+}
+
+.secondaryButton {
+  background: var(--button-soft, #e8f0fe);
+  color: var(--button-ink, #08708f);
+  box-shadow: 0 3px 0 rgba(50, 55, 66, 0.1);
+}
+
+.howTo {
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-soft, #5c6170);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transition: none;
+  }
+}

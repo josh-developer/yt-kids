@@ -16,7 +16,12 @@
   },
   "dependencies": {
     "@repo/catalog": "workspace:*",
+    "@repo/game-catch-the-moon": "workspace:*",
+    "@repo/game-kit": "workspace:*",
+    "@repo/game-memory-match": "workspace:*",
+    "@repo/game-number-merge": "workspace:*",
     "@repo/internationalization": "workspace:*",
+    "@repo/messages": "workspace:*",
     "@repo/next-config": "workspace:*",
     "@repo/seo": "workspace:*",
     "@tanstack/react-virtual": "^3.14.9",

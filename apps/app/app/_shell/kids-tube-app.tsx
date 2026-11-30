@@ -6,6 +6,7 @@ import { isLikelyTvBrowser } from "@/shared/lib/platform";
 import { formatTimestamp } from "@/shared/lib/time";
 import { HOME_ROUTE, type AppRoute } from "@/shared/lib/routing/app-routes";
 import { useAppRoute } from "@/shared/lib/routing/use-app-route";
+import { GAMES } from "@/shared/config/games";
 import { useLibrary } from "@/entities/library";
 import { useVideoLabels, type Video } from "@/entities/video";
 import { WatchStack } from "@/entities/watch-history";
@@ -13,6 +14,7 @@ import { useLocaleSwitch } from "@/features/locale-switch";
 import { useRecommendationsPreference } from "@/features/recommendations-toggle";
 import { useTheme } from "@/features/theme-toggle";
 import { prefetchVideo } from "@/shared/api/youtube";
+import { GamePage, GamesPage } from "@/pages/games";
 import { HomePage } from "@/pages/home";
 import { SettingsPage } from "@/pages/settings";
 import { WatchLoading, WatchPage, WatchUnavailable } from "@/pages/watch";
@@ -75,6 +77,7 @@ export function KidsTubeApp({
   const tMetadata = useTranslations("Metadata");
   const tSettings = useTranslations("Settings");
   const tWatch = useTranslations("Watch");
+  const tGames = useTranslations("Games");
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -98,11 +101,13 @@ export function KidsTubeApp({
     setWatchRoute(route);
   }
 
-  const [backgroundView, setBackgroundView] = useState<"home" | "settings">(
-    initialRoute.view === "settings" ? "settings" : "home",
+  // What sits behind the watch sheet and the game stage: the last plain page.
+  const [backgroundView, setBackgroundView] = useState<BackgroundView>(
+    backgroundViewFor(initialRoute) ?? "home",
   );
-  if (route.view !== "watch" && route.view !== backgroundView) {
-    setBackgroundView(route.view);
+  const nextBackgroundView = backgroundViewFor(route);
+  if (nextBackgroundView && nextBackgroundView !== backgroundView) {
+    setBackgroundView(nextBackgroundView);
   }
 
   const currentVideo = watchRoute ? library.find(watchRoute.videoId) : null;
@@ -136,6 +141,18 @@ export function KidsTubeApp({
       return;
     }
 
+    if (route.view === "games") {
+      document.title = tMetadata("page", { page: tGames("title") });
+      return;
+    }
+
+    if (route.view === "game") {
+      document.title = tMetadata("page", {
+        page: tGames(`${GAMES[route.gameId].messageKey}.title`),
+      });
+      return;
+    }
+
     if (route.view === "watch") {
       document.title = tMetadata("page", {
         page: currentVideo
@@ -149,7 +166,7 @@ export function KidsTubeApp({
     document.title = query
       ? tMetadata("search", { query })
       : tMetadata("home");
-  }, [currentVideo, homeQuery, labels, route.view, tMetadata, tSettings, tWatch]);
+  }, [currentVideo, homeQuery, labels, route, tGames, tMetadata, tSettings, tWatch]);
 
   function refreshRecommendations() {
     // A counter avoids same-millisecond taps getting the same `Date.now()` salt.
@@ -213,6 +230,7 @@ export function KidsTubeApp({
           blurSearchField();
           navigate({ view: "home", query: homeQuery });
         }}
+        onGames={() => navigate({ view: "games" })}
         onSettings={() => navigate({ view: "settings" })}
         onThemeToggle={toggleTheme}
       />
@@ -221,6 +239,10 @@ export function KidsTubeApp({
         <section className={styles.content}>
           {backgroundView === "settings" ? (
             <SettingsPage libraryController={libraryController} />
+          ) : backgroundView === "games" ? (
+            <GamesPage
+              onOpenGame={(gameId) => navigate({ view: "game", gameId })}
+            />
           ) : (
             <HomePage
               videos={homeVideos}
@@ -230,6 +252,14 @@ export function KidsTubeApp({
           )}
         </section>
       </div>
+
+      {route.view === "game" ? (
+        <GamePage
+          key={route.gameId}
+          gameId={route.gameId}
+          onBack={() => navigate({ view: "games" })}
+        />
+      ) : null}
 
       <WatchSheet
         isDismissDisabled={isPlayerFullscreen}
@@ -267,6 +297,19 @@ export function KidsTubeApp({
       </WatchSheet>
     </main>
   );
+}
+
+type BackgroundView = "home" | "settings" | "games";
+
+function backgroundViewFor(route: AppRoute): BackgroundView | null {
+  switch (route.view) {
+    case "watch":
+      return null;
+    case "game":
+      return "games";
+    default:
+      return route.view;
+  }
 }
 
 function blurSearchField() {

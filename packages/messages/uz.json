@@ -9,7 +9,9 @@
     "search": "{query} - Qidiruv | KidTube",
     "page": "{page} | KidTube",
     "privacy": "Maxfiylik siyosati",
-    "privacyDescription": "KidTube ma'lumotlar bilan qanday ishlashi va videolar qayerdan kelishi haqida."
+    "privacyDescription": "KidTube ma'lumotlar bilan qanday ishlashi va videolar qayerdan kelishi haqida.",
+    "games": "O'yinlar",
+    "gamesDescription": "KidTube'da bolalar uchun oddiy va qiziqarli o'yinlar."
   },
   "LocaleSwitcher": {
     "label": "Tilni almashtirish",
@@ -23,7 +25,8 @@
     "clearSearch": "Qidiruvni tozalash",
     "useDarkMode": "Tungi rejimga o'tish",
     "useLightMode": "Kunduzgi rejimga o'tish",
-    "parentSettings": "Ota-ona sozlamalari"
+    "parentSettings": "Ota-ona sozlamalari",
+    "games": "O'yinlar"
   },
   "Format": {
     "decimalSeparator": ",",
@@ -170,5 +173,60 @@
     "contactTitle": "Savollar",
     "contactBody": "Ushbu siyosat bo'yicha savollaringiz bo'lsa, dastur muallifiga murojaat qiling.",
     "backToApp": "KidTube'ga qaytish"
+  },
+  "Games": {
+    "title": "O'yinlar",
+    "subtitle": "O'yinni tanlang va maza qiling!",
+    "back": "O'yinlarga qaytish",
+    "loading": "O'yin yuklanmoqda…",
+    "loadFailed": "O'yinni yuklab bo'lmadi. Internetni tekshirib, qaytadan urinib ko'ring.",
+    "retry": "Qayta urinish",
+    "holdToExit": "Qaytish uchun bosib turing",
+    "numberMerge": {
+      "title": "Raqamlar birlashuvi",
+      "description": "Plitkalarni suring va bir xil raqamlarni birlashtiring.",
+      "score": "Ball",
+      "best": "Rekord",
+      "newGame": "Yangi o'yin",
+      "gameOver": "Boshqa yurish yo'q!",
+      "tryAgain": "Qayta urinish",
+      "youWin": "Siz 2048 ga yetdingiz!",
+      "keepPlaying": "Davom etish",
+      "howToPlay": "Barmoq bilan suring yoki strelka tugmalarini bosing. Bir xil raqamli ikki plitka bittaga birlashadi!"
+    },
+    "catchTheMoon": {
+      "title": "Oyni tut",
+      "description": "Kichkintoylar uchun (1–2 yosh): oy, quyosh, yulduz va sayyoralar yashirinmasdan ularni bosing!",
+      "moon": "Oy — uni bosing!",
+      "sun": "Quyosh — uni bosing!",
+      "star": "Yulduz — uni bosing!",
+      "cloud": "Bulut — uni bosing!",
+      "earth": "Yer — uni bosing!",
+      "ringedPlanet": "Halqali sayyora — uni bosing!",
+      "redPlanet": "Qizil sayyora — uni bosing!",
+      "icePlanet": "Muzli sayyora — uni bosing!",
+      "comet": "Kometa — uni bosing!",
+      "collection": "Tutilgan do'stlar",
+      "playAgain": "Yana o'ynash",
+      "soundOn": "Ovozni yoqish",
+      "soundOff": "Ovozni o'chirish"
+    },
+    "memoryMatch": {
+      "title": "Juftini top",
+      "description": "Kartalarni oching va bir xil hayvonlar juftini toping.",
+      "moves": "Yurish",
+      "best": "Rekord",
+      "newGame": "Yangi o'yin",
+      "easy": "Oson",
+      "medium": "O'rtacha",
+      "hard": "Qiyin",
+      "size": "O'lcham",
+      "youWin": "Hammasini topdingiz!",
+      "playAgain": "Yana o'ynash",
+      "hiddenCard": "Yopiq karta",
+      "howToPlay": "Ikkita kartani bosing. Bir xil hayvonlar ochiq qoladi!",
+      "soundOn": "Ovozni yoqish",
+      "soundOff": "Ovozni o'chirish"
+    }
   }
 }

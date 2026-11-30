@@ -225,3 +225,33 @@ test("keeps every message key in sync across locales", async () => {
     flatten(JSON.parse(uz)).sort(),
   );
 });
+
+test("server-renders the games list and a game's stage per locale", async () => {
+  const [list, game, uzGame, unknown] = await Promise.all([
+    render("/en/games"),
+    render("/en/games/number-merge"),
+    render("/uz/games/number-merge"),
+    render("/en/games/no-such-game"),
+  ]);
+
+  const listHtml = await list.text();
+  assert.equal(list.status, 200);
+  assert.match(listHtml, /<title>Games \| KidTube<\/title>/);
+  assert.match(listHtml, /Number Merge/);
+
+  const gameHtml = await game.text();
+  assert.match(gameHtml, /<title>Number Merge \| KidTube<\/title>/);
+  assert.match(gameHtml, /Back to games/);
+
+  assert.match(await uzGame.text(), /<title>Raqamlar birlashuvi \| KidTube<\/title>/);
+
+  const moon = await (await render("/uz/games/catch-the-moon")).text();
+  assert.match(moon, /<title>Oyni tut \| KidTube<\/title>/);
+  assert.match(listHtml, /Catch the Moon/);
+  assert.match(listHtml, /Memory Match/);
+  assert.match(
+    await (await render("/uz/games/memory-match")).text(),
+    /<title>Juftini top \| KidTube<\/title>/,
+  );
+  assert.equal(unknown.status, 404);
+});
