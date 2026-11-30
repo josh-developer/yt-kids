@@ -12,36 +12,36 @@
     <loc>https://kidtube.uz/en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kidtube.uz/en"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://kidtube.uz/uz"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/uz"/>
   </url>
   <url>
     <loc>https://kidtube.uz/uz</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kidtube.uz/en"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://kidtube.uz/uz"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/uz"/>
   </url>
   <url>
     <loc>https://kidtube.uz/en/settings</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kidtube.uz/en/settings"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://kidtube.uz/uz/settings"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/en/settings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/uz/settings"/>
   </url>
   <url>
     <loc>https://kidtube.uz/uz/settings</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kidtube.uz/en/settings"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://kidtube.uz/uz/settings"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/en/settings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/uz/settings"/>
   </url>
   <url>
     <loc>https://kidtube.uz/en/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kidtube.uz/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://kidtube.uz/uz/privacy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/uz/privacy"/>
   </url>
   <url>
     <loc>https://kidtube.uz/uz/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kidtube.uz/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://kidtube.uz/uz/privacy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidtube.uz/uz/privacy"/>
   </url>
 </urlset>
