@@ -25,6 +25,9 @@ importers:
       '@repo/catalog':
         specifier: workspace:*
         version: link:../../packages/catalog
+      '@repo/game-balloon-pop':
+        specifier: workspace:*
+        version: link:../../packages/game-balloon-pop
       '@repo/game-catch-the-moon':
         specifier: workspace:*
         version: link:../../packages/game-catch-the-moon
@@ -276,6 +279,25 @@ importers:
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/game-balloon-pop:
+    dependencies:
+      '@repo/game-kit':
+        specifier: workspace:*
+        version: link:../game-kit
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -8320,7 +8342,9 @@ snapshots:
       metro-runtime: 0.84.4
     transitivePeerDependencies:
       - '@babel/core'
+      - bufferutil
       - supports-color
+      - utf-8-validate
 
   '@react-native/normalize-colors@0.86.2': {}
 

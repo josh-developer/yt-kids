@@ -216,6 +216,27 @@
       "soundOn": "Ovozni yoqish",
       "soundOff": "Ovozni o'chirish"
     },
+    "balloonPop": {
+      "title": "Sharlarni yoring",
+      "description": "Sharlar uchib ketmasidan ularni yoring! Qochgan har bir shar 5% sog'liqni oladi. Yutish uchun ikki daqiqa chidang.",
+      "health": "Sog'liq",
+      "timeLeft": "Qolgan vaqt",
+      "wonTitle": "Barakalla, yutdingiz!",
+      "wonText": "Siz osmonni roppa-rosa ikki daqiqa qo'riqladingiz.",
+      "lostTitle": "Sharlar uchib ketdi!",
+      "lostText": "Juda ko'p shar uchib ketdi. Yana urinib ko'ring — siz uddalaysiz!",
+      "playAgain": "Yana o'ynash",
+      "pause": "Pauza",
+      "paused": "Pauza",
+      "resume": "Davom etish",
+      "restart": "Qaytadan boshlash",
+      "speedTitle": "Qanchalik tez?",
+      "slow": "Sekin",
+      "medium": "O'rtacha",
+      "fast": "Tez",
+      "soundOn": "Ovozni yoqish",
+      "soundOff": "Ovozni o'chirish"
+    },
     "memoryMatch": {
       "title": "Juftini top",
       "description": "Kartalarni oching va bir xil hayvonlar juftini toping.",

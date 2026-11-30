@@ -10,6 +10,7 @@ export const GAMES = {
   "number-merge": { messageKey: "numberMerge" },
   "catch-the-moon": { messageKey: "catchTheMoon" },
   "memory-match": { messageKey: "memoryMatch" },
+  "balloon-pop": { messageKey: "balloonPop" },
 } as const;
 
 export type GameId = keyof typeof GAMES;

@@ -91,6 +91,15 @@ const REGISTRY = {
     labels: (messages) => messages[GAMES["memory-match"].messageKey],
     load: () => import("@repo/game-memory-match"),
   }),
+  "balloon-pop": defineGame({
+    id: "balloon-pop",
+    emoji: "🎈",
+    accent: "#4aa3ff",
+    minAge: 1,
+    layout: "immersive",
+    labels: (messages) => messages[GAMES["balloon-pop"].messageKey],
+    load: () => import("@repo/game-balloon-pop"),
+  }),
 } satisfies Record<GameId, GameEntry>;
 
 export const GAME_LIST: readonly GameEntry[] = Object.values(REGISTRY);

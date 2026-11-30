@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@repo/catalog": "workspace:*",
+    "@repo/game-balloon-pop": "workspace:*",
     "@repo/game-catch-the-moon": "workspace:*",
     "@repo/game-kit": "workspace:*",
     "@repo/game-memory-match": "workspace:*",

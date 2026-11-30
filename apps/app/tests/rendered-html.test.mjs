@@ -255,5 +255,10 @@ test("server-renders the games list and a game's stage per locale", async () => 
     await (await render("/uz/games/memory-match")).text(),
     /<title>Juftini top \| KidTube<\/title>/,
   );
+  assert.match(listHtml, /Balloon Pop/);
+  assert.match(
+    await (await render("/uz/games/balloon-pop")).text(),
+    /<title>Sharlarni yoring \| KidTube<\/title>/,
+  );
   assert.equal(unknown.status, 404);
 });

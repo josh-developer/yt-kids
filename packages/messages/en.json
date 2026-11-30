@@ -216,6 +216,27 @@
       "soundOn": "Turn sound on",
       "soundOff": "Turn sound off"
     },
+    "balloonPop": {
+      "title": "Balloon Pop",
+      "description": "Pop the balloons before they fly away! Every balloon that escapes costs 5% health. Last two minutes to win.",
+      "health": "Health",
+      "timeLeft": "Time left",
+      "wonTitle": "You did it!",
+      "wonText": "You kept the sky safe for two whole minutes.",
+      "lostTitle": "The balloons got away!",
+      "lostText": "Too many balloons flew off. Try again — you can do it!",
+      "playAgain": "Play again",
+      "pause": "Pause",
+      "paused": "Paused",
+      "resume": "Resume",
+      "restart": "Restart",
+      "speedTitle": "How fast?",
+      "slow": "Slow",
+      "medium": "Medium",
+      "fast": "Fast",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
+    },
     "memoryMatch": {
       "title": "Memory Match",
       "description": "Flip the cards and find the matching animal pairs.",
