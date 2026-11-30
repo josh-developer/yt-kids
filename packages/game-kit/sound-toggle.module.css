@@ -1,0 +1,42 @@
+.toggle {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+.toggle:active {
+  transform: translateY(1px);
+}
+
+.toggle[data-variant="solid"] {
+  background: var(--button-soft, #e8f0fe);
+  box-shadow: 0 3px 0 rgba(50, 55, 66, 0.08);
+}
+
+.toggle[data-variant="solid"]:hover {
+  background: var(--button-soft-hover, #d2e3fc);
+}
+
+.toggle[data-variant="glass"] {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0.6;
+}
+
+.toggle[data-variant="glass"]:hover,
+.toggle[data-variant="glass"]:focus-visible {
+  opacity: 1;
+}

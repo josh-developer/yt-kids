@@ -32,7 +32,7 @@ test("server-renders the KidTube app shell in English", async () => {
   assert.match(html, /<html lang="en"/);
   assert.match(html, /<title>KidTube<\/title>/i);
   assert.match(html, /Switch language/);
-  assert.match(html, /Search approved videos/);
+  assert.match(html, /Search videos and games/);
   assert.match(html, /\/_thumb\/[A-Za-z0-9_-]{11}\/card/);
   assert.match(html, /(?:views|Playlist|YouTube)/);
   assert.doesNotMatch(html, /Baby Shark Dance/);
@@ -48,9 +48,9 @@ test("server-renders Uzbek copy without a client-side language flip", async () =
   const html = await response.text();
   assert.match(html, /<html lang="uz"/);
   assert.match(html, /Tilni almashtirish/);
-  assert.match(html, /Tanlangan videolarni qidirish/);
+  assert.match(html, /Video va o&#x27;yinlarni qidirish|Video va o'yinlarni qidirish/);
   assert.match(html, /marta ko&#x27;rilgan|marta ko'rilgan/);
-  assert.doesNotMatch(html, /Search approved videos/);
+  assert.doesNotMatch(html, /Search videos and games/);
 });
 
 test("localizes page metadata per locale", async () => {
@@ -224,4 +224,41 @@ test("keeps every message key in sync across locales", async () => {
     flatten(JSON.parse(en)).sort(),
     flatten(JSON.parse(uz)).sort(),
   );
+});
+
+test("server-renders the games list and a game's stage per locale", async () => {
+  const [list, game, uzGame, unknown] = await Promise.all([
+    render("/en/games"),
+    render("/en/games/number-merge"),
+    render("/uz/games/number-merge"),
+    render("/en/games/no-such-game"),
+  ]);
+
+  const listHtml = await list.text();
+  assert.equal(list.status, 200);
+  assert.match(listHtml, /<title>Games \| KidTube<\/title>/);
+  assert.match(listHtml, /Number Merge/);
+
+  const gameHtml = await game.text();
+  assert.match(gameHtml, /<title>Number Merge \| KidTube<\/title>/);
+  assert.match(gameHtml, /Back to games/);
+
+  assert.match(await uzGame.text(), /<title>Raqamlar birlashuvi \| KidTube<\/title>/);
+
+  const moon = await (await render("/uz/games/catch-the-moon")).text();
+  assert.match(moon, /<title>Oyni tut \| KidTube<\/title>/);
+  assert.match(listHtml, /Catch the Moon/);
+  assert.match(listHtml, /Memory Match/);
+  // Each card states the youngest age it suits.
+  assert.match(listHtml, /aria-label="For ages 1 and up"/);
+  assert.match(
+    await (await render("/uz/games/memory-match")).text(),
+    /<title>Juftini top \| KidTube<\/title>/,
+  );
+  assert.match(listHtml, /Balloon Pop/);
+  assert.match(
+    await (await render("/uz/games/balloon-pop")).text(),
+    /<title>Sharlarni yoring \| KidTube<\/title>/,
+  );
+  assert.equal(unknown.status, 404);
 });

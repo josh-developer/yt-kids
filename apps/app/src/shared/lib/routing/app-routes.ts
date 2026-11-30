@@ -1,10 +1,13 @@
 import { routing } from "@repo/internationalization/routing";
 import type { AppLocale } from "@repo/internationalization/routing";
+import { isGameId, type GameId } from "@/shared/config/games";
 
 export type AppRoute =
   | { view: "home"; query: string }
   | { view: "settings" }
-  | { view: "watch"; videoId: string };
+  | { view: "watch"; videoId: string }
+  | { view: "games" }
+  | { view: "game"; gameId: GameId };
 
 export type AppView = AppRoute["view"];
 
@@ -46,6 +49,16 @@ export function routeFromPath(pathname: string, search: string): AppRoute {
     return { view: "settings" };
   }
 
+  if (normalized === "/games") {
+    return { view: "games" };
+  }
+
+  const gameMatch = normalized.match(/^\/games\/([^/]+)$/);
+  if (gameMatch) {
+    const gameId = decodeSegment(gameMatch[1]);
+    return isGameId(gameId) ? { view: "game", gameId } : { view: "games" };
+  }
+
   const watchMatch = normalized.match(/^\/watch\/([^/]+)$/);
   if (watchMatch) {
     return { view: "watch", videoId: decodeSegment(watchMatch[1]) };
@@ -67,6 +80,14 @@ export function pathForRoute(route: AppRoute, locale: string) {
 
   if (route.view === "settings") {
     return `${base}/settings`;
+  }
+
+  if (route.view === "games") {
+    return `${base}/games`;
+  }
+
+  if (route.view === "game") {
+    return `${base}/games/${route.gameId}`;
   }
 
   if (route.view === "watch") {
