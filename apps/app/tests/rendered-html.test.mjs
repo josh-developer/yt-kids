@@ -287,10 +287,15 @@ test("server-renders the games list and a game's stage per locale", async () => 
     await (await render("/uz/games/balloon-pop")).text(),
     /<title>Sharlarni yoring \| KidTube<\/title>/,
   );
-  assert.match(listHtml, /Balloon Pop/);
+  assert.match(listHtml, /How Many\?/);
   assert.match(
-    await (await render("/uz/games/balloon-pop")).text(),
-    /<title>Sharlarni yoring \| KidTube<\/title>/,
+    await (await render("/uz/games/how-many")).text(),
+    /<title>Nechta\? \| KidTube<\/title>/,
+  );
+  assert.match(listHtml, /Pop the Number/);
+  assert.match(
+    await (await render("/uz/games/pop-number")).text(),
+    /<title>Raqamli sharlar \| KidTube<\/title>/,
   );
   assert.equal(unknown.status, 404);
 });

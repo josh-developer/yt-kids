@@ -18,6 +18,8 @@
     "@repo/catalog": "workspace:*",
     "@repo/game-balloon-pop": "workspace:*",
     "@repo/game-catch-the-moon": "workspace:*",
+    "@repo/game-how-many": "workspace:*",
+    "@repo/game-pop-number": "workspace:*",
     "@repo/game-kit": "workspace:*",
     "@repo/game-memory-match": "workspace:*",
     "@repo/game-number-merge": "workspace:*",

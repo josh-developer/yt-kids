@@ -373,6 +373,30 @@
       "howToPlay": "Ikkita kartani bosing. Bir xil hayvonlar ochiq qoladi!",
       "soundOn": "Ovozni yoqish",
       "soundOff": "Ovozni o'chirish"
+    },
+    "howMany": {
+      "title": "Nechta?",
+      "description": "Hayvonlarni sanang, so'ng to'g'ri raqamni bosing.",
+      "question": "Nechta?",
+      "hint": "Sanash uchun hayvonlarni bosing",
+      "great": "Barakalla!",
+      "stars": "Yulduzlar",
+      "soundOn": "Ovozni yoqish",
+      "soundOff": "Ovozni o'chirish"
+    },
+    "popNumber": {
+      "title": "Raqamli sharlar",
+      "description": "Sharlarda 1 dan 10 gacha raqamlar yoki A dan Z gacha harflar bor. Ularni tartib bilan yoring.",
+      "next": "Yoring",
+      "modeTitle": "Raqamlar yoki harflar",
+      "numbers": "123",
+      "letters": "ABC",
+      "wonTitle": "Tabriklaymiz!",
+      "wonNumbers": "Siz 1 dan 10 gacha hamma sharni tartib bilan yordingiz.",
+      "wonLetters": "Siz A dan Z gacha hamma harfni tartib bilan yordingiz.",
+      "playAgain": "Yana o'ynash",
+      "soundOn": "Ovozni yoqish",
+      "soundOff": "Ovozni o'chirish"
     }
   }
 }
