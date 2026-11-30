@@ -7,6 +7,7 @@ import { formatTimestamp } from "@/shared/lib/time";
 import { HOME_ROUTE, type AppRoute } from "@/shared/lib/routing/app-routes";
 import { useAppRoute } from "@/shared/lib/routing/use-app-route";
 import { GAMES } from "@/shared/config/games";
+import { useGameSearch } from "@/entities/game";
 import { useLibrary } from "@/entities/library";
 import { useVideoLabels, type Video } from "@/entities/video";
 import { WatchStack } from "@/entities/watch-history";
@@ -131,6 +132,9 @@ export function KidsTubeApp({
     ? library.nextAfter(currentVideo, shuffleSalt)
     : null;
   const homeVideos = library.feed(homeQuery, shuffleSalt);
+  // Filters as the child types, like the video feed above it does.
+  const searchQuery = homeQuery.trim();
+  const matchingGames = useGameSearch(searchQuery);
 
   useEffect(() => {
     // The in-app router moves between views with `history.pushState`, so the
@@ -245,7 +249,10 @@ export function KidsTubeApp({
             />
           ) : (
             <HomePage
+              query={searchQuery}
               videos={homeVideos}
+              games={matchingGames}
+              onOpenGame={(gameId) => navigate({ view: "game", gameId })}
               onOpenVideo={openVideo}
               onSettings={() => navigate({ view: "settings" })}
             />

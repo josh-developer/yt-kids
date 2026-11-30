@@ -11,8 +11,8 @@ import {
 import { createBrowserStore } from "@/shared/lib/storage/key-value-store";
 import type { GameId } from "@/shared/config/games";
 import { IconButton } from "@/shared/ui/icon-button";
-import { findGame } from "../model/game-registry";
-import { HoldToExitButton } from "./hold-to-exit-button";
+import { findGame } from "@/entities/game";
+import { StageBackButton } from "./stage-back-button";
 import styles from "./game-page.module.css";
 
 /**
@@ -42,7 +42,7 @@ export function GamePage({
 
   const isImmersive = game.layout === "immersive";
 
-  // Escape always leaves: a parent at a keyboard needs no hold.
+  // Escape leaves too, for a parent at a keyboard.
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -63,7 +63,7 @@ export function GamePage({
       data-layout={game.layout}
     >
       {isImmersive ? (
-        <HoldToExitButton label={t("holdToExit")} onExit={onBack} />
+        <StageBackButton label={t("back")} onBack={onBack} />
       ) : (
         <header className={styles.header}>
           <IconButton label={t("back")} onClick={onBack}>

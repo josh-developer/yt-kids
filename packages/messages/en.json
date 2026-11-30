@@ -20,7 +20,7 @@
   },
   "TopBar": {
     "goHome": "Go home",
-    "searchApprovedVideos": "Search approved videos",
+    "searchApprovedVideos": "Search videos and games",
     "search": "Search",
     "clearSearch": "Clear search",
     "useDarkMode": "Use dark mode",
@@ -44,7 +44,11 @@
   "Home": {
     "emptyTitle": "No approved videos yet",
     "emptyBody": "Add videos from Parent settings.",
-    "openSettings": "Open settings"
+    "openSettings": "Open settings",
+    "gamesTitle": "Games",
+    "videosTitle": "Videos",
+    "noGamesFound": "No games found.",
+    "noVideosFound": "No videos found."
   },
   "Watch": {
     "recommendations": "Play recommended video",
@@ -181,7 +185,6 @@
     "loading": "Loading game…",
     "loadFailed": "This game could not load. Check the connection and try again.",
     "retry": "Try again",
-    "holdToExit": "Hold to go back",
     "age": "{age}+",
     "ageLabel": "For ages {age} and up",
     "numberMerge": {

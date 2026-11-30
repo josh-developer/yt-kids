@@ -32,7 +32,7 @@ test("server-renders the KidTube app shell in English", async () => {
   assert.match(html, /<html lang="en"/);
   assert.match(html, /<title>KidTube<\/title>/i);
   assert.match(html, /Switch language/);
-  assert.match(html, /Search approved videos/);
+  assert.match(html, /Search videos and games/);
   assert.match(html, /\/_thumb\/[A-Za-z0-9_-]{11}\/card/);
   assert.match(html, /(?:views|Playlist|YouTube)/);
   assert.doesNotMatch(html, /Baby Shark Dance/);
@@ -48,9 +48,9 @@ test("server-renders Uzbek copy without a client-side language flip", async () =
   const html = await response.text();
   assert.match(html, /<html lang="uz"/);
   assert.match(html, /Tilni almashtirish/);
-  assert.match(html, /Tanlangan videolarni qidirish/);
+  assert.match(html, /Video va o&#x27;yinlarni qidirish|Video va o'yinlarni qidirish/);
   assert.match(html, /marta ko&#x27;rilgan|marta ko'rilgan/);
-  assert.doesNotMatch(html, /Search approved videos/);
+  assert.doesNotMatch(html, /Search videos and games/);
 });
 
 test("localizes page metadata per locale", async () => {

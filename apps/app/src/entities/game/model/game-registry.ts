@@ -17,7 +17,7 @@ export interface GameEntry {
   minAge: number;
   /**
    * "immersive" games fill the whole screen with no header — for the
-   * youngest players, who tap everywhere. Leaving takes a press-and-hold.
+   * youngest players — and keep just a small back button in the corner.
    */
   layout: "framed" | "immersive";
   labels: (messages: GamesMessages) => BaseGameLabels;

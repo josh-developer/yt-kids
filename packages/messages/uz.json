@@ -20,7 +20,7 @@
   },
   "TopBar": {
     "goHome": "Bosh sahifaga",
-    "searchApprovedVideos": "Tanlangan videolarni qidirish",
+    "searchApprovedVideos": "Video va o'yinlarni qidirish",
     "search": "Qidirish",
     "clearSearch": "Qidiruvni tozalash",
     "useDarkMode": "Tungi rejimga o'tish",
@@ -44,7 +44,11 @@
   "Home": {
     "emptyTitle": "Hali tanlangan video yo'q",
     "emptyBody": "Ota-ona sozlamalari orqali video qo'shing.",
-    "openSettings": "Sozlamalarni ochish"
+    "openSettings": "Sozlamalarni ochish",
+    "gamesTitle": "O'yinlar",
+    "videosTitle": "Videolar",
+    "noGamesFound": "O'yin topilmadi.",
+    "noVideosFound": "Video topilmadi."
   },
   "Watch": {
     "recommendations": "Tavsiya etilgan videoni ko'rish",
@@ -181,7 +185,6 @@
     "loading": "O'yin yuklanmoqda…",
     "loadFailed": "O'yinni yuklab bo'lmadi. Internetni tekshirib, qaytadan urinib ko'ring.",
     "retry": "Qayta urinish",
-    "holdToExit": "Qaytish uchun bosib turing",
     "age": "{age}+",
     "ageLabel": "{age} yoshdan boshlab",
     "numberMerge": {
