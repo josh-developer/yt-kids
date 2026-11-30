@@ -65,6 +65,17 @@ export default async function LocaleLayout({
       <body
         className={`${geistSans.variable} ${nunitoBrand.variable} antialiased`}
       >
+        {/*
+          Chromium can offer its install prompt before hydration, when no
+          component is listening yet. Stash it for the top bar's download
+          button (`AppInstallController` in features/app-install) to pick up.
+          No preventDefault: Chrome still shows its own install banner too.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `addEventListener("beforeinstallprompt",function(e){window.__kidtubeInstallPrompt=e})`,
+          }}
+        />
         <NextIntlClientProvider>
           <PwaRegistrar />
           {children}

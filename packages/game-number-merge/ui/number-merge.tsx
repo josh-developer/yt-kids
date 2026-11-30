@@ -9,7 +9,12 @@ import type { NumberMergeLabels } from "../labels";
 import { BOARD_SIZE, MergeBoard, type Tile } from "../model/merge-board";
 import styles from "./number-merge.module.css";
 
-const SLIDE_MS = 120;
+/**
+ * How long a tile takes to slide. Slow enough for a child to follow where each
+ * number went; the board passes it to the CSS so the new-tile and merge pops
+ * still land the moment the slide ends.
+ */
+const SLIDE_MS = 200;
 
 type Overlay = "none" | "won" | "lost";
 
@@ -86,7 +91,7 @@ export function NumberMerge({ labels, storage }: GameProps<NumberMergeLabels>) {
       <div
         ref={boardRef}
         className={styles.board}
-        style={{ "--size": BOARD_SIZE }}
+        style={{ "--size": BOARD_SIZE, "--slide": `${SLIDE_MS}ms` }}
         role="grid"
         aria-label={labels.title}
       >

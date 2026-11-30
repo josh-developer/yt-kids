@@ -2,7 +2,7 @@
   "Metadata": {
     "home": "KidTube",
     "homeDescription": "A parent-curated YouTube-style video room for kids.",
-    "settings": "Parent settings",
+    "settings": "Video settings",
     "settingsDescription": "Manage the parent-approved KidTube video library.",
     "watch": "Watch",
     "watchDescription": "Watch a parent-approved KidTube video.",
@@ -25,8 +25,128 @@
     "clearSearch": "Clear search",
     "useDarkMode": "Use dark mode",
     "useLightMode": "Use light mode",
-    "parentSettings": "Parent settings",
-    "games": "Games"
+    "parentSettings": "Video settings",
+    "games": "Games",
+    "settings": "Settings"
+  },
+  "Install": {
+    "button": "Download",
+    "menuHint": "Opens like a real app",
+    "close": "Close",
+    "done": "Got it",
+    "title": {
+      "iphone": "Add KidTube to your iPhone",
+      "ipad": "Add KidTube to your iPad",
+      "android": "Add KidTube to your phone",
+      "mac": "Add KidTube to your Mac",
+      "computer": "Add KidTube to your computer"
+    },
+    "steps": {
+      "ipadSafari": {
+        "1": "Tap <share></share> at the top of Safari.",
+        "2": "Tap <b>Add to Home Screen</b> <add></add>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "iosSafari": {
+        "1": "Tap <more></more> at the bottom, then <b>Share</b> <share></share>.",
+        "2": "Tap <b>Add to Home Screen</b> <add></add>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "iosSafariLegacy": {
+        "1": "Tap <share></share> at the bottom of Safari.",
+        "2": "Tap <b>Add to Home Screen</b> <add></add>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "iosChrome": {
+        "1": "Tap <share></share> in the address bar.",
+        "2": "Tap <b>Add to Home Screen</b> <add></add>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "iosFirefox": {
+        "1": "Tap <menu></menu> at the bottom, then <b>Share</b>.",
+        "2": "Tap <b>Add to Home Screen</b> <add></add>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "iosEdge": {
+        "1": "Tap <menu></menu> at the bottom, then <b>Share</b>.",
+        "2": "Tap <b>Add to Home Screen</b> <add></add>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "iosOther": {
+        "1": "Tap <share></share> in your browser.",
+        "2": "Tap <b>Add to Home Screen</b> <add></add>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "iosOpenInSafari": {
+        "1": "Open this page in <b>Safari</b>.",
+        "2": "Tap <b>Download</b> there."
+      },
+      "androidChrome": {
+        "1": "Tap <dots></dots> at the top right.",
+        "2": "Tap <b>Add to Home screen</b>.",
+        "3": "Tap <b>Install</b>."
+      },
+      "androidSamsung": {
+        "1": "Tap <menu></menu> at the bottom right.",
+        "2": "Tap <b>Add page to</b>, then <b>Home screen</b>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "androidFirefox": {
+        "1": "Tap <dots></dots> next to the address bar.",
+        "2": "Tap <b>Add to Home screen</b>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "androidEdge": {
+        "1": "Tap <menu></menu> at the bottom.",
+        "2": "Tap <b>Add to phone</b>.",
+        "3": "Tap <b>Install</b>."
+      },
+      "androidOpera": {
+        "1": "Tap <dots></dots> at the top right.",
+        "2": "Tap <b>Add to</b>, then <b>Home screen</b>.",
+        "3": "Tap <b>Add</b>."
+      },
+      "androidOther": {
+        "1": "Open this page in <b>Chrome</b>.",
+        "2": "Tap <b>Download</b> there."
+      },
+      "desktopChrome": {
+        "1": "Click <install></install> at the right end of the address bar.",
+        "2": "Click <b>Install</b>."
+      },
+      "desktopEdge": {
+        "1": "Click <more></more> at the top right.",
+        "2": "Choose <b>Apps</b>, then <b>Install this site as an app</b>.",
+        "3": "Click <b>Install</b>."
+      },
+      "macSafari": {
+        "1": "In the menu bar, choose <b>File</b>, then <b>Add to Dock</b>.",
+        "2": "Click <b>Add</b>."
+      },
+      "desktopUnsupported": {
+        "1": "Open this page in <b>Chrome</b> or <b>Edge</b> — Firefox can't add apps.",
+        "2": "Click <b>Download</b> there."
+      },
+      "desktopOther": {
+        "1": "Open this page in <b>Chrome</b> or <b>Edge</b>.",
+        "2": "Click <b>Download</b> there."
+      },
+      "inAppIos": {
+        "1": "Tap <more></more> in the top corner.",
+        "2": "Tap <b>Open in Safari</b>.",
+        "3": "Tap <b>Download</b> there."
+      },
+      "inAppAndroid": {
+        "1": "Tap <dots></dots> in the top corner.",
+        "2": "Tap <b>Open in browser</b>.",
+        "3": "Tap <b>Download</b> there."
+      }
+    },
+    "storeNote": {
+      "ios": "The App Store app is still in progress. Copyright issues are holding it up, so for now please install our website as an app.",
+      "android": "The Google Play app is still in progress. Copyright issues are holding it up, so for now please install our website as an app.",
+      "other": "Our Google Play and App Store apps are still in progress. Copyright issues are holding them up, so for now please install our website as an app."
+    }
   },
   "Format": {
     "decimalSeparator": ".",
@@ -43,7 +163,7 @@
   },
   "Home": {
     "emptyTitle": "No approved videos yet",
-    "emptyBody": "Add videos from Parent settings.",
+    "emptyBody": "Add videos from Video settings.",
     "openSettings": "Open settings",
     "gamesTitle": "Games",
     "videosTitle": "Videos",
@@ -58,7 +178,7 @@
     "unavailableBody": "This video is hidden, removed, or not in this library.",
     "home": "Home",
     "goHome": "Go home",
-    "parentSettings": "Parent settings",
+    "parentSettings": "Video settings",
     "openSettings": "Open settings",
     "recommendationsTitle": "Recommendations",
     "showRecommendations": "Show recommendations",
@@ -98,10 +218,10 @@
     "quality": "Video quality"
   },
   "Settings": {
-    "title": "Parent settings",
+    "title": "Video settings",
     "approvedCount": "{count, plural, =0 {No approved videos} one {{value} approved video} other {{value} approved videos}}",
-    "exportParentSettings": "Export parent settings",
-    "importParentSettings": "Import parent settings",
+    "exportParentSettings": "Export video settings",
+    "importParentSettings": "Import video settings",
     "addVideoLink": "Add video link",
     "addVideo": "Add video",
     "resetAllVideos": "Reset all videos",
@@ -173,7 +293,7 @@
     "sourcePolicyLead": "See how Google handles playback data:",
     "sourcePolicyLinkLabel": "Google Privacy Policy",
     "responsibilityTitle": "Parent-added videos",
-    "responsibilityBody": "Every video in the library is added and approved by a parent or guardian. We are not responsible for the content of videos that parents add — reviewing and choosing suitable videos is the responsibility of the parent. If a video is no longer appropriate, a parent can remove it at any time in the parent settings.",
+    "responsibilityBody": "Every video in the library is added and approved by a parent or guardian. We are not responsible for the content of videos that parents add — reviewing and choosing suitable videos is the responsibility of the parent. If a video is no longer appropriate, a parent can remove it at any time in Video settings.",
     "contactTitle": "Questions",
     "contactBody": "If you have questions about this policy, contact the developer.",
     "backToApp": "Back to KidTube"

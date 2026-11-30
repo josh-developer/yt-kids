@@ -18,10 +18,11 @@ export const LOCALES = ["en", "uz"] as const;
 export type AppLocale = (typeof LOCALES)[number];
 
 /**
- * Every URL on the web carries its locale, so a shared link opens in the language
- * it was shared in; this is only what `/` falls back to.
+ * KidTube is made for Uzbek families, so it opens in Uzbek whatever language
+ * the device or browser is set to. Only a choice made in the app's own
+ * language switch overrides it, and that choice is kept until changed again.
  */
-export const DEFAULT_LOCALE: AppLocale = "en";
+export const DEFAULT_LOCALE: AppLocale = "uz";
 
 export const MESSAGES = { en, uz } satisfies Record<AppLocale, unknown>;
 

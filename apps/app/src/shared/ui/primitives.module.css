@@ -85,34 +85,6 @@
   color: white;
 }
 
-.languageButton {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: auto;
-  min-width: 58px;
-  height: 42px;
-  border: 0;
-  border-radius: 8px;
-  padding: 0 10px;
-  background: var(--button-soft);
-  color: var(--button-ink);
-  font-size: 12px;
-  font-weight: 900;
-  box-shadow: 0 3px 0 rgba(50, 55, 66, 0.08);
-  transition:
-    background 160ms ease,
-    transform 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.languageButton:hover {
-  background: var(--button-soft-hover);
-  transform: translateY(-1px);
-}
-
 .muted {
   color: var(--text-soft);
   font-size: 14px;
@@ -212,7 +184,6 @@
 :global([data-theme="dark"]) .iconButton,
 :global([data-theme="dark"]) .pillButton,
 :global([data-theme="dark"]) .compactButton,
-:global([data-theme="dark"]) .languageButton,
 :global([data-theme="dark"]) .searchButton {
   border-color: var(--line);
 }

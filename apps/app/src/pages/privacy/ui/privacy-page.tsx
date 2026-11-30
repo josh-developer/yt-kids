@@ -27,7 +27,7 @@ export function PrivacyPage() {
               href={`/${availableLocale}/privacy`}
               lang={availableLocale}
             >
-              {availableLocale === "uz" ? "Oʻzbekcha" : "English"}
+              {availableLocale === "uz" ? "O'zbekcha" : "English"}
             </a>
           ))}
         </nav>

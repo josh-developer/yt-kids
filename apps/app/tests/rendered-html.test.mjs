@@ -59,10 +59,10 @@ test("localizes page metadata per locale", async () => {
     render("/uz/settings"),
   ]);
 
-  assert.match(await english.text(), /<title>Parent settings \| KidTube<\/title>/i);
+  assert.match(await english.text(), /<title>Video settings \| KidTube<\/title>/i);
   assert.match(
     await uzbek.text(),
-    /<title>Ota-ona sozlamalari \| KidTube<\/title>/i,
+    /<title>Video sozlamalari \| KidTube<\/title>/i,
   );
 });
 
@@ -80,7 +80,7 @@ test("publishes SEO signals per locale", async () => {
   );
   assert.match(
     html,
-    /<link rel="alternate" hrefLang="x-default" href="https:\/\/kidtube\.uz\/en"\/?>/,
+    /<link rel="alternate" hrefLang="x-default" href="https:\/\/kidtube\.uz\/uz"\/?>/,
   );
 
   // The share card and its locale.
@@ -130,18 +130,45 @@ test("titles watch pages from the shipped catalog", async () => {
   );
 });
 
-test("redirects locale-less URLs to a negotiated locale", async () => {
+test("opens in Uzbek whatever the device language", async () => {
   const fallback = await render("/");
   assert.equal(fallback.status, 307);
-  assert.match(fallback.headers.get("location") ?? "", /\/en$/);
+  assert.match(fallback.headers.get("location") ?? "", /\/uz$/);
 
-  const negotiated = await render("/", { "accept-language": "uz-UZ,uz;q=0.9" });
-  assert.equal(negotiated.status, 307);
-  assert.match(negotiated.headers.get("location") ?? "", /\/uz$/);
+  const englishDevice = await render("/", { "accept-language": "en-US,en;q=0.9" });
+  assert.equal(englishDevice.status, 307);
+  assert.match(englishDevice.headers.get("location") ?? "", /\/uz$/);
 
-  const remembered = await render("/", { cookie: "NEXT_LOCALE=uz" });
+  // Without a choice made, a link opens in the language it names.
+  const sharedLink = await render("/en", { "accept-language": "uz-UZ,uz;q=0.9" });
+  assert.equal(sharedLink.status, 200);
+});
+
+test("keeps a language chosen in the app until it is changed", async () => {
+  const remembered = await render("/", { cookie: "NEXT_LOCALE=en" });
   assert.equal(remembered.status, 307);
-  assert.match(remembered.headers.get("location") ?? "", /\/uz$/);
+  assert.match(remembered.headers.get("location") ?? "", /\/en$/);
+  // Each visit restarts the cookie's lifetime, so the choice never expires.
+  assert.match(remembered.headers.get("set-cookie") ?? "", /NEXT_LOCALE=en;.*Max-Age=34560000/i);
+
+  // Even a link shared in the other language opens in the chosen one.
+  const sharedLink = await render("/uz/games?x=1", {
+    cookie: "NEXT_LOCALE=en",
+    "sec-fetch-dest": "document",
+  });
+  assert.equal(sharedLink.status, 307);
+  assert.match(sharedLink.headers.get("location") ?? "", /\/en\/games\?x=1$/);
+
+  const chosenPage = await render("/en", { cookie: "NEXT_LOCALE=en" });
+  assert.equal(chosenPage.status, 200);
+
+  // The client router's background fetches are never bounced, so an in-app
+  // switch cannot be undone by a request that raced the new cookie.
+  const background = await render("/uz", {
+    cookie: "NEXT_LOCALE=en",
+    "sec-fetch-dest": "empty",
+  });
+  assert.equal(background.status, 200);
 });
 
 test("keeps the feature-sliced layout intact", async () => {
@@ -246,14 +273,19 @@ test("server-renders the games list and a game's stage per locale", async () => 
   assert.match(await uzGame.text(), /<title>Raqamlar birlashuvi \| KidTube<\/title>/);
 
   const moon = await (await render("/uz/games/catch-the-moon")).text();
-  assert.match(moon, /<title>Oyni tut \| KidTube<\/title>/);
+  assert.match(moon, /<title>Oyni tuting \| KidTube<\/title>/);
   assert.match(listHtml, /Catch the Moon/);
   assert.match(listHtml, /Memory Match/);
   // Each card states the youngest age it suits.
   assert.match(listHtml, /aria-label="For ages 1 and up"/);
   assert.match(
     await (await render("/uz/games/memory-match")).text(),
-    /<title>Juftini top \| KidTube<\/title>/,
+    /<title>Juftini toping \| KidTube<\/title>/,
+  );
+  assert.match(listHtml, /Balloon Pop/);
+  assert.match(
+    await (await render("/uz/games/balloon-pop")).text(),
+    /<title>Sharlarni yoring \| KidTube<\/title>/,
   );
   assert.match(listHtml, /Balloon Pop/);
   assert.match(
