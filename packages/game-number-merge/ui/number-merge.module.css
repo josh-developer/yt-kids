@@ -107,7 +107,7 @@
     calc(var(--col) * (100% + var(--gap))),
     calc(var(--row) * (100% + var(--gap)))
   );
-  transition: transform 120ms ease-in-out;
+  transition: transform var(--slide, 200ms) ease-in-out;
   z-index: 2;
 }
 
@@ -140,11 +140,11 @@
 }
 
 .tile[data-new] .tileFace {
-  animation: appear 180ms ease 100ms backwards;
+  animation: appear 180ms ease var(--slide, 200ms) backwards;
 }
 
 .tile[data-merged] .tileFace {
-  animation: pop 200ms ease 100ms;
+  animation: pop 200ms ease var(--slide, 200ms);
 }
 
 @keyframes appear {
