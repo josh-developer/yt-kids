@@ -249,6 +249,8 @@ test("server-renders the games list and a game's stage per locale", async () => 
   assert.match(moon, /<title>Oyni tut \| KidTube<\/title>/);
   assert.match(listHtml, /Catch the Moon/);
   assert.match(listHtml, /Memory Match/);
+  // Each card states the youngest age it suits.
+  assert.match(listHtml, /aria-label="For ages 1 and up"/);
   assert.match(
     await (await render("/uz/games/memory-match")).text(),
     /<title>Juftini top \| KidTube<\/title>/,

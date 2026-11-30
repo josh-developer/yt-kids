@@ -13,6 +13,8 @@ export interface GameEntry {
   emoji: string;
   /** Card colour on the games list. */
   accent: string;
+  /** Youngest age the game suits, shown on its card as "1+". */
+  minAge: number;
   /**
    * "immersive" games fill the whole screen with no header — for the
    * youngest players, who tap everywhere. Leaving takes a press-and-hold.
@@ -32,6 +34,7 @@ function defineGame<Labels extends BaseGameLabels>(entry: {
   id: GameId;
   emoji: string;
   accent: string;
+  minAge: number;
   layout?: GameEntry["layout"];
   labels: (messages: GamesMessages) => Labels;
   load: () => Promise<GameModule<Labels>>;
@@ -50,6 +53,7 @@ function defineGame<Labels extends BaseGameLabels>(entry: {
     id: entry.id,
     emoji: entry.emoji,
     accent: entry.accent,
+    minAge: entry.minAge,
     layout: entry.layout ?? "framed",
     labels: entry.labels,
     preload: load,
@@ -66,6 +70,7 @@ const REGISTRY = {
     id: "number-merge",
     emoji: "🔢",
     accent: "#ffb35c",
+    minAge: 6,
     labels: (messages) => messages[GAMES["number-merge"].messageKey],
     load: () => import("@repo/game-number-merge"),
   }),
@@ -73,6 +78,7 @@ const REGISTRY = {
     id: "catch-the-moon",
     emoji: "🌙",
     accent: "#7b8cff",
+    minAge: 1,
     layout: "immersive",
     labels: (messages) => messages[GAMES["catch-the-moon"].messageKey],
     load: () => import("@repo/game-catch-the-moon"),
@@ -81,6 +87,7 @@ const REGISTRY = {
     id: "memory-match",
     emoji: "🃏",
     accent: "#ff6f91",
+    minAge: 3,
     labels: (messages) => messages[GAMES["memory-match"].messageKey],
     load: () => import("@repo/game-memory-match"),
   }),

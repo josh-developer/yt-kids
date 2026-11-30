@@ -31,6 +31,12 @@ export function GamesPage({ onOpenGame }: { onOpenGame: (id: GameId) => void }) 
                 <span className={styles.emoji} aria-hidden="true">
                   {game.emoji}
                 </span>
+                <span
+                  className={styles.age}
+                  aria-label={t("ageLabel", { age: game.minAge })}
+                >
+                  {t("age", { age: game.minAge })}
+                </span>
                 <span className={styles.title}>{labels.title}</span>
                 <span className={styles.description}>{labels.description}</span>
               </button>

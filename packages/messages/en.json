@@ -182,6 +182,8 @@
     "loadFailed": "This game could not load. Check the connection and try again.",
     "retry": "Try again",
     "holdToExit": "Hold to go back",
+    "age": "{age}+",
+    "ageLabel": "For ages {age} and up",
     "numberMerge": {
       "title": "Number Merge",
       "description": "Slide the tiles and join matching numbers.",
@@ -196,7 +198,7 @@
     },
     "catchTheMoon": {
       "title": "Catch the Moon",
-      "description": "For little ones (1–2 years): tap the moon, sun, stars and planets before they hide!",
+      "description": "For little ones: tap the moon, sun, stars and planets before they hide!",
       "moon": "The moon — tap it!",
       "sun": "The sun — tap it!",
       "star": "A star — tap it!",

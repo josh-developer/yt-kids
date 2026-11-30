@@ -182,6 +182,8 @@
     "loadFailed": "O'yinni yuklab bo'lmadi. Internetni tekshirib, qaytadan urinib ko'ring.",
     "retry": "Qayta urinish",
     "holdToExit": "Qaytish uchun bosib turing",
+    "age": "{age}+",
+    "ageLabel": "{age} yoshdan boshlab",
     "numberMerge": {
       "title": "Raqamlar birlashuvi",
       "description": "Plitkalarni suring va bir xil raqamlarni birlashtiring.",
@@ -196,7 +198,7 @@
     },
     "catchTheMoon": {
       "title": "Oyni tut",
-      "description": "Kichkintoylar uchun (1–2 yosh): oy, quyosh, yulduz va sayyoralar yashirinmasdan ularni bosing!",
+      "description": "Kichkintoylar uchun: oy, quyosh, yulduz va sayyoralar yashirinmasdan ularni bosing!",
       "moon": "Oy — uni bosing!",
       "sun": "Quyosh — uni bosing!",
       "star": "Yulduz — uni bosing!",
