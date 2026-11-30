@@ -96,7 +96,8 @@
   gap: 10px;
 }
 
-.topbar button {
+/* Flat controls in the bar — except the games button, which is a toy on purpose. */
+.topbar button:not([data-toy]) {
   box-shadow: none;
 }
 
@@ -186,17 +187,5 @@
 
   .topActions {
     gap: 6px;
-  }
-}
-
-@media (max-width: 380px) {
-  .topActions > button:last-child {
-    width: 42px;
-    min-width: 42px;
-    padding: 0;
-  }
-
-  .topActions > button:last-child span {
-    display: none;
   }
 }

@@ -1,0 +1,191 @@
+.root {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 6000;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  min-width: 220px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(49, 71, 93, 0.2);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 12px 0 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: start;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--button-soft);
+}
+
+.itemIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--button-soft);
+  color: var(--button-ink);
+}
+
+.item:hover .itemIcon,
+.item:focus-visible .itemIcon {
+  background: var(--button-soft-hover);
+}
+
+.itemLabel {
+  flex: 1;
+}
+
+.badge {
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: var(--surface-tint);
+  color: var(--button-ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+:global([data-theme="dark"]) .menu {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* A small green dot on the gear while the app can still be downloaded. */
+.installDot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--brand-green);
+}
+
+/*
+ * The last item is the one worth noticing: a green, gently shining card set
+ * apart from the plain rows above it.
+ */
+.installItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px 10px 8px;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #0ea5e9 130%);
+  color: #ffffff;
+  text-align: start;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.32);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.installItem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: installShine 3.2s ease-in-out 0.4s infinite;
+  pointer-events: none;
+}
+
+.installItem:hover,
+.installItem:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.4);
+}
+
+.installIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #16a34a;
+  animation: installNudge 3.2s ease-in-out 0.4s infinite;
+}
+
+.installText {
+  display: grid;
+  gap: 1px;
+}
+
+.installLabel {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.installHint {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+@keyframes installShine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes installNudge {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(3px);
+  }
+  80% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .installItem::after,
+  .installIcon {
+    animation: none;
+  }
+}

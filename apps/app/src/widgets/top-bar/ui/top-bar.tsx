@@ -1,13 +1,10 @@
-import { Gamepad2, Plus } from "lucide-react";
-import { useTranslations } from "next-intl";
 import type { AppLocale } from "@repo/internationalization/routing";
 import type { AppView } from "@/shared/lib/routing/app-routes";
 import type { Theme } from "@/shared/lib/platform";
-import { IconButton } from "@/shared/ui/icon-button";
-import { LocaleSwitchButton } from "@/features/locale-switch";
-import { ThemeToggleButton } from "@/features/theme-toggle";
 import { VideoSearchField } from "@/features/video-search";
 import { BrandButton } from "./brand-button";
+import { GamesButton } from "./games-button";
+import { SettingsMenu } from "./settings-menu";
 import styles from "./top-bar.module.css";
 
 export function TopBar({
@@ -37,8 +34,6 @@ export function TopBar({
   onSettings: () => void;
   onThemeToggle: () => void;
 }) {
-  const t = useTranslations("TopBar");
-
   return (
     <header className={`${styles.topbar} ${isHidden ? styles.topbarHidden : ""}`}>
       <BrandButton onClick={onHome} />
@@ -52,22 +47,18 @@ export function TopBar({
       </div>
 
       <div className={styles.topActions}>
-        <IconButton
-          label={t("games")}
+        <GamesButton
           isActive={view === "games" || view === "game"}
           onClick={onGames}
-        >
-          <Gamepad2 size={20} />
-        </IconButton>
-        <ThemeToggleButton theme={theme} onToggle={onThemeToggle} />
-        <IconButton
-          label={t("parentSettings")}
-          isActive={view === "settings"}
-          onClick={onSettings}
-        >
-          <Plus size={19} />
-        </IconButton>
-        <LocaleSwitchButton nextLocale={nextLocale} onSwitch={onLocaleSwitch} />
+        />
+        <SettingsMenu
+          isSettingsView={view === "settings"}
+          nextLocale={nextLocale}
+          theme={theme}
+          onLocaleSwitch={onLocaleSwitch}
+          onSettings={onSettings}
+          onThemeToggle={onThemeToggle}
+        />
       </div>
     </header>
   );
