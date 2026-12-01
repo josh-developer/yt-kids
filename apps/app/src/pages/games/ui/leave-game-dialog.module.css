@@ -1,0 +1,67 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.panel {
+  display: grid;
+  width: min(100%, 380px);
+  gap: 12px;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.stay,
+.exit {
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.stay {
+  background: var(--button-active);
+  color: #fff;
+  box-shadow: 0 3px 0 rgba(50, 55, 66, 0.12);
+}
+
+.stay:focus-visible {
+  outline: 3px solid var(--button-active);
+  outline-offset: 3px;
+}
+
+.exit {
+  min-height: 40px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.exit:hover,
+.exit:focus-visible {
+  background: var(--button-soft);
+  color: var(--button-ink);
+}
+
+:global([data-theme="dark"]) .stay {
+  color: #07222a;
+}
