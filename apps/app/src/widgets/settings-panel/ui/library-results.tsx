@@ -1,6 +1,7 @@
 import { EyeOff, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { IconButton } from "@/shared/ui/icon-button";
+import { VirtualGrid } from "@/shared/ui/virtual-grid";
 import {
   VideoSummary,
   VideoThumbnail,
@@ -37,13 +38,18 @@ export function LibraryResults({
     );
   }
 
+  // The whole catalog can be approved at once, so only the rows near the
+  // viewport are mounted; opening this screen must not build every card.
   return (
-    <div className={styles.libraryResults}>
-      {videos.map((video) => {
+    <VirtualGrid
+      items={videos}
+      className={styles.libraryResults}
+      getKey={(video) => video.id}
+      renderItem={(video) => {
         const title = labels.title(video);
 
         return (
-          <div className={styles.resultCard} key={video.id}>
+          <div className={styles.resultCard}>
             <VideoThumbnail video={video} sizes="(max-width: 720px) 128px, 154px" />
             <div className={styles.resultInfo}>
               <VideoSummary video={video} />
@@ -79,7 +85,7 @@ export function LibraryResults({
             </div>
           </div>
         );
-      })}
-    </div>
+      }}
+    />
   );
 }
