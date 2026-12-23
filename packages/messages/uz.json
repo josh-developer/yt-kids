@@ -1,17 +1,17 @@
 {
   "Metadata": {
-    "home": "KidTube",
+    "home": "Mitti Play",
     "homeDescription": "Bolalar uchun YouTube uslubidagi video ilova: videolarni ota-ona tanlaydi.",
     "settings": "Video sozlamalari",
-    "settingsDescription": "Ota-ona tanlagan KidTube video kutubxonasini boshqaring.",
+    "settingsDescription": "Ota-ona tanlagan Mitti Play video kutubxonasini boshqaring.",
     "watch": "Ko'rish",
-    "watchDescription": "Ota-ona tanlagan KidTube videosini ko'ring.",
-    "search": "{query} - Qidiruv | KidTube",
-    "page": "{page} | KidTube",
+    "watchDescription": "Ota-ona tanlagan Mitti Play videosini ko'ring.",
+    "search": "{query} - Qidiruv | Mitti Play",
+    "page": "{page} | Mitti Play",
     "privacy": "Maxfiylik siyosati",
-    "privacyDescription": "KidTube ma'lumotlar bilan qanday ishlashi va videolar qayerdan olinishi haqida.",
+    "privacyDescription": "Mitti Play ma'lumotlar bilan qanday ishlashi va videolar qayerdan olinishi haqida.",
     "games": "O'yinlar",
-    "gamesDescription": "KidTube'da bolalar uchun oddiy va qiziqarli o'yinlar."
+    "gamesDescription": "Mitti Play'da bolalar uchun oddiy va qiziqarli o'yinlar."
   },
   "LocaleSwitcher": {
     "label": "Tilni almashtirish",
@@ -35,11 +35,11 @@
     "close": "Yopish",
     "done": "Tushunarli",
     "title": {
-      "iphone": "KidTube'ni iPhone'ga qo'shing",
-      "ipad": "KidTube'ni iPad'ga qo'shing",
-      "android": "KidTube'ni telefoningizga qo'shing",
-      "mac": "KidTube'ni Mac'ga qo'shing",
-      "computer": "KidTube'ni kompyuteringizga qo'shing"
+      "iphone": "Mitti Play'ni iPhone'ga qo'shing",
+      "ipad": "Mitti Play'ni iPad'ga qo'shing",
+      "android": "Mitti Play'ni telefoningizga qo'shing",
+      "mac": "Mitti Play'ni Mac'ga qo'shing",
+      "computer": "Mitti Play'ni kompyuteringizga qo'shing"
     },
     "steps": {
       "ipadSafari": {
@@ -244,7 +244,7 @@
     "hideAllConfirm": "Tanlangan barcha videolar bosh sahifadan yashirilsinmi?",
     "importSettings": "Sozlamalarni import qilish",
     "pasteYoutubeLink": "YouTube video yoki pleylist havolasini joylashtiring",
-    "pasteExportCode": "KidTube eksport kodini joylashtiring",
+    "pasteExportCode": "Mitti Play eksport kodini joylashtiring",
     "noVideosFound": "{tab, select, approved {Tanlangan videolar topilmadi.} other {Yashirilgan videolar topilmadi.}}",
     "hide": "Yashirish",
     "show": "Ko'rsatish",
@@ -259,8 +259,8 @@
     "videoAlreadyAdded": "Bu video avvaldan bor edi — yana tanlandi.",
     "invalidUrl": "Bu YouTube havolasi emas.",
     "clipboardEmpty": "Hech narsa nusxalanmagan.",
-    "invalidCode": "Bu kod KidTube'dan emas.",
-    "codeFromNewerVersion": "Bu kod KidTube'ning yangi versiyasidan.",
+    "invalidCode": "Bu kod Mitti Play'dan emas.",
+    "codeFromNewerVersion": "Bu kod Mitti Play'ning yangi versiyasidan.",
     "libraryImported": "{count, plural, =0 {Hech narsa tanlanmadi} one {{value} ta video tanlandi} other {{value} ta video tanlandi}}",
     "resetDone": "Standart video ro'yxatiga qaytarildi.",
     "parentActions": "Ota-ona amallari"
@@ -275,7 +275,7 @@
     "readingImportCode": "Import kodi o'qilmoqda...",
     "importComplete": "Import yakunlandi.",
     "errors": {
-      "invalidCode": "To'g'ri KidTube eksport kodini joylashtiring.",
+      "invalidCode": "To'g'ri Mitti Play eksport kodini joylashtiring.",
       "codeTooShort": "Eksport kodi juda qisqa.",
       "decompressUnsupported": "Bu brauzer siqilgan eksport kodlarini o'qiy olmaydi.",
       "unsupportedVersion": "Eksport kodi versiyasi qo'llab-quvvatlanmaydi.",
@@ -285,18 +285,18 @@
   },
   "Privacy": {
     "title": "Maxfiylik siyosati",
-    "intro": "KidTube — bolalar uchun video ilova, undagi har bir videoni ota-ona tanlaydi. Bu sahifada ilova ma'lumotlar bilan nima qilishi va videolar qayerdan olinishi tushuntiriladi.",
+    "intro": "Mitti Play — bolalar uchun video ilova, undagi har bir videoni ota-ona tanlaydi. Bu sahifada ilova ma'lumotlar bilan nima qilishi va videolar qayerdan olinishi tushuntiriladi.",
     "dataTitle": "Ma'lumotlaringiz qurilmangizda qoladi",
-    "dataBody": "KidTube'da hisob (akkaunt) ochilmaydi va hech qanday shaxsiy ma'lumot to'planmaydi. Video kutubxonasi, ko'rish tarixi va sozlamalar faqat brauzeringiz yoki qurilmangiz xotirasida saqlanadi va serverlarimizga yuborilmaydi. Biz analitika va reklama kuzatuv vositalaridan foydalanmaymiz.",
+    "dataBody": "Mitti Play'da hisob (akkaunt) ochilmaydi va hech qanday shaxsiy ma'lumot to'planmaydi. Video kutubxonasi, ko'rish tarixi va sozlamalar faqat brauzeringiz yoki qurilmangiz xotirasida saqlanadi va serverlarimizga yuborilmaydi. Biz analitika va reklama kuzatuv vositalaridan foydalanmaymiz.",
     "sourceTitle": "Videolar qayerdan keladi",
-    "sourceBody": "Barcha videolar YouTube'dagi hamma uchun ochiq manbalardan olinadi. KidTube videolarni o'zida saqlamaydi: ular YouTube'ning maxfiyligi kuchaytirilgan pleyeri (youtube-nocookie.com) orqali ijro etiladi va bunda YouTube'ning o'z foydalanish shartlari hamda maxfiylik siyosati amal qiladi.",
+    "sourceBody": "Barcha videolar YouTube'dagi hamma uchun ochiq manbalardan olinadi. Mitti Play videolarni o'zida saqlamaydi: ular YouTube'ning maxfiyligi kuchaytirilgan pleyeri (youtube-nocookie.com) orqali ijro etiladi va bunda YouTube'ning o'z foydalanish shartlari hamda maxfiylik siyosati amal qiladi.",
     "sourcePolicyLead": "Google ijro ma'lumotlari bilan qanday ishlashini bu yerda ko'ring:",
     "sourcePolicyLinkLabel": "Google maxfiylik siyosati",
     "responsibilityTitle": "Ota-onalar qo'shgan videolar",
     "responsibilityBody": "Kutubxonadagi har bir videoni ota-ona yoki vasiy tanlab qo'shadi. Ota-onalar qo'shgan videolar mazmuni uchun biz javobgar emasmiz — mos videolarni tekshirish va tanlash ota-onaning zimmasida. Agar biror video endi mos kelmasa, ota-ona uni istalgan vaqtda video sozlamalari orqali o'chirib tashlashi mumkin.",
     "contactTitle": "Savollar",
     "contactBody": "Ushbu siyosat bo'yicha savollaringiz bo'lsa, ilova muallifiga murojaat qiling.",
-    "backToApp": "KidTube'ga qaytish"
+    "backToApp": "Mitti Play'ga qaytish"
   },
   "Games": {
     "title": "O'yinlar",

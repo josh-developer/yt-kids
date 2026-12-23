@@ -74,16 +74,14 @@ const dark: Palette = {
 export const palettes = { light, dark };
 export type ThemeName = keyof typeof palettes;
 
-/**
- * The wordmark's per-letter colours, which are literals in `top-bar.module.css`
- * rather than tokens — they do not change between themes there either.
- */
-export const BRAND_LETTERS = [
-  { text: "K", color: "#fbbc04" },
-  { text: "i", color: "#22c55e" },
-  { text: "d", color: "#38bdf8" },
-  { text: "Tube", color: "#ff7d69" },
-] as const;
+/** The wordmark's colours, the same literals as `top-bar.module.css`. */
+export const BRAND_WORDMARK: Record<
+  ThemeName,
+  { mitti: string; play: string }
+> = {
+  light: { mitti: "#2a2d86", play: "#d93a57" },
+  dark: { mitti: "#ffffff", play: "#5cd6ff" },
+};
 
 /**
  * `.thumbnail`'s placeholder, which the web draws as a gradient over `#dddddd`

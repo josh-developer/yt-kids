@@ -25,7 +25,7 @@ type MetadataGenerator = Omit<Metadata, "description" | "title"> & {
   locale?: AppLocale;
 };
 
-const applicationName = "KidTube";
+const applicationName = "Mitti Play";
 
 const OPEN_GRAPH_LOCALES: Record<AppLocale, string> = {
   en: "en_US",
@@ -46,7 +46,7 @@ export const createMetadata = ({
   ...properties
 }: MetadataGenerator): Metadata => {
   // Unlike upstream next-forge, the title is used as-is: the message catalog
-  // owns title formatting (e.g. "{page} | KidTube"), including localization.
+  // owns title formatting (e.g. "{page} | Mitti Play"), including localization.
   const defaultMetadata: Metadata = {
     title,
     description,

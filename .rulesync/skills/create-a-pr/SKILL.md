@@ -1,11 +1,11 @@
 ---
 name: create-a-pr
 description: >-
-  Open a pull request for KidTube (yt-kids) work. Load before creating the
+  Open a pull request for Mitti Play (yt-kids) work. Load before creating the
   branch, commit, or PR, including when opening a PR is the tail step of a task
   that was about something else.
 ---
-# Skill: Create a KidTube PR
+# Skill: Create a Mitti Play PR
 
 Use this when asked to prepare a branch and pull request for a change in this
 repository — a Turborepo monorepo (pnpm) with the app in `apps/app` (Next.js

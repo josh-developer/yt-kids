@@ -90,7 +90,7 @@ export default async function LocaleLayout({
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `console.info("%cKidTube%c ${__APP_ENV__} · built ${__BUILD_TIME__}","font-weight:bold","color:#888")`,
+            __html: `console.info("%cMitti Play%c ${__APP_ENV__} · built ${__BUILD_TIME__}","font-weight:bold","color:#888")`,
           }}
         />
       </body>

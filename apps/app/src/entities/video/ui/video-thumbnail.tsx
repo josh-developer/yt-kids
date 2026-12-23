@@ -43,7 +43,7 @@ export function VideoThumbnail({
        */}
       <span className={styles.thumbnailPlaceholder} aria-hidden="true">
         <span className={styles.placeholderMark} />
-        <span className={styles.placeholderLabel}>KidTube</span>
+        <span className={styles.placeholderLabel}>Mitti Play</span>
       </span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

@@ -1,12 +1,12 @@
 ---
 name: deploy
 description: >-
-  Ship KidTube (yt-kids) to the test or production environment: the branch
+  Ship Mitti Play (yt-kids) to the test or production environment: the branch
   flow, promoting test to main, watching the CI deploy, verifying the live
   site, and rolling back. Load whenever asked to deploy, publish, release,
   promote, ship to test/staging/production, or roll back.
 ---
-# Skill: Deploy KidTube
+# Skill: Deploy Mitti Play
 
 Deploys are done by GitHub Actions (`.github/workflows/ci.yml`), never from a
 laptop in the normal flow. A push to a deploy branch runs `verify` (lint,
@@ -29,7 +29,7 @@ typecheck, test — `test` also builds) and then `deploy`, which builds with
   (`test`, `production`). Never copy them into the repo or a `.env`.
 - Every non-production response carries `X-Robots-Tag: noindex`, so test never
   reaches a search index.
-- The browser console prints the build: `KidTube <env> · built <time>` — the
+- The browser console prints the build: `Mitti Play <env> · built <time>` — the
   quickest way to confirm which build a page is running.
 
 ## Branch flow

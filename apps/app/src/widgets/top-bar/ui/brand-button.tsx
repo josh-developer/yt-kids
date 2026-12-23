@@ -18,13 +18,9 @@ export function BrandButton({ onClick }: { onClick: () => void }) {
         alt=""
         aria-hidden="true"
       />
-      <span className={styles.brandName} aria-label="KidTube">
-        <span className={styles.brandKid} aria-hidden="true">
-          <span className={`${styles.brandLetter} ${styles.brandLetterK}`}>K</span>
-          <span className={`${styles.brandLetter} ${styles.brandLetterI}`}>i</span>
-          <span className={`${styles.brandLetter} ${styles.brandLetterD}`}>d</span>
-        </span>
-        <span className={styles.brandTube}>Tube</span>
+      <span className={styles.brandName} aria-label="Mitti Play">
+        <span className={styles.brandMitti} aria-hidden="true">Mitti</span>
+        <span className={styles.brandPlay} aria-hidden="true">Play</span>
       </span>
     </button>
   );

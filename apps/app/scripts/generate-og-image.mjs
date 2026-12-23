@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const sharp = require("sharp");
 
 const OUT = new URL("../public/og-image.png", import.meta.url).pathname;
-const SOURCE = new URL("../public/brand-mascot-source.png", import.meta.url)
+const SOURCE = new URL("../public/brand-mascot-animation.png", import.meta.url)
   .pathname;
 
 // The standard large-card canvas; also declared in `@repo/seo`'s metadata.

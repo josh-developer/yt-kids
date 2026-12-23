@@ -28,6 +28,6 @@ globs:
 - Format numbers from `Format.*` message values, not `Intl.NumberFormat` —
   the Cloudflare Workers runtime ships English-only ICU data, so runtime
   formatting would disagree between server and browser and break hydration.
-- Titles are owned by the message catalog (e.g. `"{page} | KidTube"`), and
+- Titles are owned by the message catalog (e.g. `"{page} | Mitti Play"`), and
   `@repo/seo`'s `createMetadata` passes titles through unchanged — don't add
   an app-name suffix in code.
