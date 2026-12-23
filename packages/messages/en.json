@@ -1,17 +1,17 @@
 {
   "Metadata": {
-    "home": "KidTube",
+    "home": "Mitti Play",
     "homeDescription": "A parent-curated YouTube-style video room for kids.",
     "settings": "Video settings",
-    "settingsDescription": "Manage the parent-approved KidTube video library.",
+    "settingsDescription": "Manage the parent-approved Mitti Play video library.",
     "watch": "Watch",
-    "watchDescription": "Watch a parent-approved KidTube video.",
-    "search": "{query} - Search | KidTube",
-    "page": "{page} | KidTube",
+    "watchDescription": "Watch a parent-approved Mitti Play video.",
+    "search": "{query} - Search | Mitti Play",
+    "page": "{page} | Mitti Play",
     "privacy": "Privacy Policy",
-    "privacyDescription": "How KidTube handles data, and where its videos come from.",
+    "privacyDescription": "How Mitti Play handles data, and where its videos come from.",
     "games": "Games",
-    "gamesDescription": "Simple, friendly games for kids on KidTube."
+    "gamesDescription": "Simple, friendly games for kids on Mitti Play."
   },
   "LocaleSwitcher": {
     "label": "Switch language",
@@ -35,11 +35,11 @@
     "close": "Close",
     "done": "Got it",
     "title": {
-      "iphone": "Add KidTube to your iPhone",
-      "ipad": "Add KidTube to your iPad",
-      "android": "Add KidTube to your phone",
-      "mac": "Add KidTube to your Mac",
-      "computer": "Add KidTube to your computer"
+      "iphone": "Add Mitti Play to your iPhone",
+      "ipad": "Add Mitti Play to your iPad",
+      "android": "Add Mitti Play to your phone",
+      "mac": "Add Mitti Play to your Mac",
+      "computer": "Add Mitti Play to your computer"
     },
     "steps": {
       "ipadSafari": {
@@ -244,7 +244,7 @@
     "hideAllConfirm": "Hide every approved video from home?",
     "importSettings": "Import settings",
     "pasteYoutubeLink": "Paste YouTube video or playlist link",
-    "pasteExportCode": "Paste KidTube export code",
+    "pasteExportCode": "Paste Mitti Play export code",
     "noVideosFound": "{tab, select, approved {No approved videos found.} other {No hidden videos found.}}",
     "hide": "Hide",
     "show": "Show",
@@ -259,8 +259,8 @@
     "videoAlreadyAdded": "That video was already here — approved again.",
     "invalidUrl": "That is not a YouTube link.",
     "clipboardEmpty": "The clipboard is empty.",
-    "invalidCode": "That code is not from KidTube.",
-    "codeFromNewerVersion": "That code is from a newer version of KidTube.",
+    "invalidCode": "That code is not from Mitti Play.",
+    "codeFromNewerVersion": "That code is from a newer version of Mitti Play.",
     "libraryImported": "{count, plural, =0 {Nothing approved} one {{value} video approved} other {{value} videos approved}}",
     "resetDone": "Back to the default video list.",
     "parentActions": "Parent actions"
@@ -275,7 +275,7 @@
     "readingImportCode": "Reading import code...",
     "importComplete": "Import complete.",
     "errors": {
-      "invalidCode": "Paste a valid KidTube export code.",
+      "invalidCode": "Paste a valid Mitti Play export code.",
       "codeTooShort": "Transfer code is too short.",
       "decompressUnsupported": "This browser cannot read compressed transfer codes.",
       "unsupportedVersion": "Unsupported transfer code version.",
@@ -285,18 +285,18 @@
   },
   "Privacy": {
     "title": "Privacy Policy",
-    "intro": "KidTube is a video room for kids where every video is chosen by a parent. This page explains what the app does with data and where its content comes from.",
+    "intro": "Mitti Play is a video room for kids where every video is chosen by a parent. This page explains what the app does with data and where its content comes from.",
     "dataTitle": "Your data stays on your device",
-    "dataBody": "KidTube has no accounts and collects no personal information. The video library, watch history and settings are stored only in your browser or device storage and are never sent to our servers. We use no analytics and no advertising trackers.",
+    "dataBody": "Mitti Play has no accounts and collects no personal information. The video library, watch history and settings are stored only in your browser or device storage and are never sent to our servers. We use no analytics and no advertising trackers.",
     "sourceTitle": "Where the videos come from",
-    "sourceBody": "All videos are publicly available content from YouTube's open sources. KidTube does not host any video itself: playback happens through YouTube's privacy-enhanced player (youtube-nocookie.com), and YouTube's own terms of service and privacy policy apply to it.",
+    "sourceBody": "All videos are publicly available content from YouTube's open sources. Mitti Play does not host any video itself: playback happens through YouTube's privacy-enhanced player (youtube-nocookie.com), and YouTube's own terms of service and privacy policy apply to it.",
     "sourcePolicyLead": "See how Google handles playback data:",
     "sourcePolicyLinkLabel": "Google Privacy Policy",
     "responsibilityTitle": "Parent-added videos",
     "responsibilityBody": "Every video in the library is added and approved by a parent or guardian. We are not responsible for the content of videos that parents add — reviewing and choosing suitable videos is the responsibility of the parent. If a video is no longer appropriate, a parent can remove it at any time in Video settings.",
     "contactTitle": "Questions",
     "contactBody": "If you have questions about this policy, contact the developer.",
-    "backToApp": "Back to KidTube"
+    "backToApp": "Back to Mitti Play"
   },
   "Games": {
     "title": "Games",

@@ -43,13 +43,13 @@
 
 .brandMark {
   display: block;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   object-fit: cover;
   filter:
-    drop-shadow(0 8px 0 rgba(154, 78, 71, 0.13))
-    drop-shadow(0 14px 18px rgba(255, 125, 105, 0.18));
-  transform: translateY(-1.5px) rotate(-3deg);
+    drop-shadow(0 3px 0 rgba(42, 45, 134, 0.14))
+    drop-shadow(0 6px 10px rgba(42, 45, 134, 0.18));
+  transform: rotate(-3deg);
 }
 
 .brandName {
@@ -61,33 +61,23 @@
   font-weight: 900;
   letter-spacing: 0;
   line-height: 1;
-  text-shadow: 0 1px 0 rgba(255, 216, 77, 0.35);
 }
 
-.brandKid {
-  display: inline-flex;
+.brandMitti {
+  color: #2a2d86;
 }
 
-.brandLetter {
-  text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.7),
-    0 2px 0 rgba(15, 15, 15, 0.08);
+.brandPlay {
+  margin-left: 0.24em;
+  color: #d93a57;
 }
 
-.brandLetterK {
-  color: #fbbc04;
+:global([data-theme="dark"]) .brandMitti {
+  color: #ffffff;
 }
 
-.brandLetterI {
-  color: #22c55e;
-}
-
-.brandLetterD {
-  color: #38bdf8;
-}
-
-.brandTube {
-  color: var(--brand-coral);
+:global([data-theme="dark"]) .brandPlay {
+  color: #5cd6ff;
 }
 
 .topActions {
@@ -120,8 +110,8 @@
   }
 
   :global([data-tv]) .brandMark {
-    width: 76px;
-    height: 76px;
+    width: 62px;
+    height: 62px;
   }
 }
 
@@ -177,8 +167,8 @@
   }
 
   .brandMark {
-    width: 50px;
-    height: 50px;
+    width: 42px;
+    height: 42px;
   }
 
   .brandName {

@@ -23,14 +23,14 @@ async function render(path = "/", headers = {}) {
   );
 }
 
-test("server-renders the KidTube app shell in English", async () => {
+test("server-renders the Mitti Play app shell in English", async () => {
   const response = await render("/en");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
   assert.match(html, /<html lang="en"/);
-  assert.match(html, /<title>KidTube<\/title>/i);
+  assert.match(html, /<title>Mitti Play<\/title>/i);
   assert.match(html, /Switch language/);
   assert.match(html, /Search videos and games/);
   assert.match(html, /\/_thumb\/[A-Za-z0-9_-]{11}\/card/);
@@ -59,10 +59,10 @@ test("localizes page metadata per locale", async () => {
     render("/uz/settings"),
   ]);
 
-  assert.match(await english.text(), /<title>Video settings \| KidTube<\/title>/i);
+  assert.match(await english.text(), /<title>Video settings \| Mitti Play<\/title>/i);
   assert.match(
     await uzbek.text(),
-    /<title>Video sozlamalari \| KidTube<\/title>/i,
+    /<title>Video sozlamalari \| Mitti Play<\/title>/i,
   );
 });
 
@@ -115,7 +115,7 @@ test("titles watch pages from the shipped catalog", async () => {
   const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   // A catalog video's page carries its real title and its own thumbnail.
-  assert.match(html, new RegExp(`<title>${escapedTitle} \\| KidTube</title>`));
+  assert.match(html, new RegExp(`<title>${escapedTitle} \\| Mitti Play</title>`));
   assert.match(
     html,
     new RegExp(`property="og:image"[^>]*/_thumb/${youtubeId}/poster`),
@@ -123,7 +123,7 @@ test("titles watch pages from the shipped catalog", async () => {
 
   // A parent-added id still gets a thumbnail; the title stays generic.
   const custom = await (await render(`/en/watch/custom-${youtubeId}`)).text();
-  assert.match(custom, /<title>Watch \| KidTube<\/title>/);
+  assert.match(custom, /<title>Watch \| Mitti Play<\/title>/);
   assert.match(
     custom,
     new RegExp(`property="og:image"[^>]*/_thumb/${youtubeId}/poster`),
@@ -263,39 +263,39 @@ test("server-renders the games list and a game's stage per locale", async () => 
 
   const listHtml = await list.text();
   assert.equal(list.status, 200);
-  assert.match(listHtml, /<title>Games \| KidTube<\/title>/);
+  assert.match(listHtml, /<title>Games \| Mitti Play<\/title>/);
   assert.match(listHtml, /Number Merge/);
 
   const gameHtml = await game.text();
-  assert.match(gameHtml, /<title>Number Merge \| KidTube<\/title>/);
+  assert.match(gameHtml, /<title>Number Merge \| Mitti Play<\/title>/);
   assert.match(gameHtml, /Back to games/);
 
-  assert.match(await uzGame.text(), /<title>Raqamlar birlashuvi \| KidTube<\/title>/);
+  assert.match(await uzGame.text(), /<title>Raqamlar birlashuvi \| Mitti Play<\/title>/);
 
   const moon = await (await render("/uz/games/catch-the-moon")).text();
-  assert.match(moon, /<title>Oyni tuting \| KidTube<\/title>/);
+  assert.match(moon, /<title>Oyni tuting \| Mitti Play<\/title>/);
   assert.match(listHtml, /Catch the Moon/);
   assert.match(listHtml, /Memory Match/);
   // Each card states the youngest age it suits.
   assert.match(listHtml, /aria-label="For ages 1 and up"/);
   assert.match(
     await (await render("/uz/games/memory-match")).text(),
-    /<title>Juftini toping \| KidTube<\/title>/,
+    /<title>Juftini toping \| Mitti Play<\/title>/,
   );
   assert.match(listHtml, /Balloon Pop/);
   assert.match(
     await (await render("/uz/games/balloon-pop")).text(),
-    /<title>Sharlarni yoring \| KidTube<\/title>/,
+    /<title>Sharlarni yoring \| Mitti Play<\/title>/,
   );
   assert.match(listHtml, /How Many\?/);
   assert.match(
     await (await render("/uz/games/how-many")).text(),
-    /<title>Nechta\? \| KidTube<\/title>/,
+    /<title>Nechta\? \| Mitti Play<\/title>/,
   );
   assert.match(listHtml, /Pop the Number/);
   assert.match(
     await (await render("/uz/games/pop-number")).text(),
-    /<title>Raqamli sharlar \| KidTube<\/title>/,
+    /<title>Raqamli sharlar \| Mitti Play<\/title>/,
   );
   assert.equal(unknown.status, 404);
 });

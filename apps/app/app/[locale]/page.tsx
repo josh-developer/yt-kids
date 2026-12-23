@@ -33,7 +33,7 @@ export default async function Home({ params }: LocaleParams) {
         code={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "KidTube",
+          name: "Mitti Play",
           url: `${PRODUCTION_ORIGIN}/${locale}`,
           description: t("homeDescription"),
           applicationCategory: "EntertainmentApplication",

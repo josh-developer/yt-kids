@@ -1,4 +1,4 @@
-# KidTube
+# Mitti Play
 
 A parent-curated YouTube-style React app for kids.
 
@@ -26,7 +26,7 @@ after [next-forge](https://www.next-forge.com):
 
 ```text
 apps/
-  app/                        the KidTube app (vinext + Cloudflare Workers)
+  app/                        the Mitti Play app (vinext + Cloudflare Workers)
 packages/
   internationalization/       next-intl routing/request config + message catalogs
   next-config/                shared Next.js config consumed by next.config.ts

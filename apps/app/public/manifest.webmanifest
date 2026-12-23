@@ -1,6 +1,6 @@
 {
-  "name": "KidTube",
-  "short_name": "KidTube",
+  "name": "Mitti Play",
+  "short_name": "Mitti Play",
   "description": "A parent-curated YouTube-style video room for kids.",
   "start_url": "/",
   "scope": "/",
