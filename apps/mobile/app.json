@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "KidTube",
+    "name": "Mitti Play",
     "slug": "kidtube",
     "version": "0.1.0",
     "orientation": "default",
@@ -19,7 +19,7 @@
       "package": "uz.kidtube.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#fff4ef"
+        "backgroundColor": "#2a2d86"
       },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",

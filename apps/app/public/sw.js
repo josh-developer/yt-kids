@@ -1,4 +1,4 @@
-const CACHE_NAME = "kidtube-pwa-v9";
+const CACHE_NAME = "kidtube-pwa-v10";
 const LOCALES = ["en", "uz"];
 const DEFAULT_LOCALE = "uz";
 // Every page lives under a locale prefix, so `/` is a redirect and cannot be

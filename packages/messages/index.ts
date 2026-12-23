@@ -18,7 +18,7 @@ export const LOCALES = ["en", "uz"] as const;
 export type AppLocale = (typeof LOCALES)[number];
 
 /**
- * KidTube is made for Uzbek families, so it opens in Uzbek whatever language
+ * Mitti Play is made for Uzbek families, so it opens in Uzbek whatever language
  * the device or browser is set to. Only a choice made in the app's own
  * language switch overrides it, and that choice is kept until changed again.
  */

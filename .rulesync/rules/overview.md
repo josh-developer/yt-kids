@@ -1,11 +1,11 @@
 ---
 root: true
 targets: ["*"]
-description: "KidTube project overview: monorepo layout, commands, and core constraints"
+description: "Mitti Play project overview: monorepo layout, commands, and core constraints"
 globs: ["**/*"]
 ---
 
-# KidTube
+# Mitti Play
 
 A parent-curated YouTube-style PWA for kids. Parents approve videos in the
 settings screen; the home feed, watch page, and recommendations only ever show
@@ -15,7 +15,7 @@ approved videos.
 
 Turborepo + pnpm monorepo structured after next-forge:
 
-- `apps/app` — the KidTube app: Next.js 16 App Router running on vinext
+- `apps/app` — the Mitti Play app: Next.js 16 App Router running on vinext
   (Vite) + Cloudflare Workers. Not stock Next.js: no webpack/turbopack, no
   Vercel. The worker entry is `apps/app/worker/index.ts`.
 - `packages/internationalization` — next-intl routing/request/navigation

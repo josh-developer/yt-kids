@@ -1,21 +1,21 @@
 import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
-import { BRAND_LETTERS, radius, size, type } from "../../../shared/config/theme";
+import { BRAND_WORDMARK, radius, size, type } from "../../../shared/config/theme";
+import { useTheme } from "../../../shared/lib/theme/use-theme";
 
 const brandIcon = require("../../../../assets/brand-mark.png");
 
 /**
- * The wordmark: the real mascot app icon, then "KidTube" with its per-letter colours.
- *
- * The letters and their colours come from the theme module rather than being
- * inlined, because on the web they are four separate spans with four literal
- * colours — a list is the honest translation of that, and it keeps the colours
- * next to the tokens they sit beside.
+ * The wordmark: the mascot app icon, then "Mitti Play" in its two colours, which
+ * change with the theme as they do on the web.
  *
  * The badge's `rotate(-2deg)` is copied from the web. It keeps the icon feeling
  * playful in the header rather than like a pasted launcher asset.
  */
 export function BrandMark() {
+  const { name } = useTheme();
+  const colors = BRAND_WORDMARK[name];
+
   return (
     <View style={styles.brand}>
       <Image
@@ -25,15 +25,9 @@ export function BrandMark() {
         accessible={false}
       />
 
-      <View style={styles.wordmark} accessibilityLabel="KidTube">
-        {BRAND_LETTERS.map((letter) => (
-          <Text
-            key={letter.text}
-            style={[styles.letter, { color: letter.color }]}
-          >
-            {letter.text}
-          </Text>
-        ))}
+      <View style={styles.wordmark} accessibilityLabel="Mitti Play">
+        <Text style={[styles.letter, { color: colors.mitti }]}>Mitti</Text>
+        <Text style={[styles.letter, { color: colors.play }]}>Play</Text>
       </View>
     </View>
   );
@@ -52,6 +46,6 @@ const styles = StyleSheet.create({
     shadowRadius: 13,
     elevation: 4,
   },
-  wordmark: { flexDirection: "row", alignItems: "baseline" },
+  wordmark: { flexDirection: "row", alignItems: "baseline", gap: 6 },
   letter: type.brand,
 });
